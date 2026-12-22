@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Every colour of the app is named here. Pages never use a hex code. -->
+
+    <!-- Text and panels, light and dark -->
+    <Color x:Key="TextLight">#22382A</Color>
+    <Color x:Key="TextDark">#F1F8EC</Color>
+    <Color x:Key="PanelLight">#FFFFFF</Color>
+    <Color x:Key="PanelDark">#1F3328</Color>
+    <Color x:Key="SoftLight">#EAF6E2</Color>
+    <Color x:Key="SoftDark">#33503F</Color>
+    <Color x:Key="ChipLight">#FFF0B8</Color>
+    <Color x:Key="ChipDark">#5C4A12</Color>
+    <Color x:Key="DoneLight">#CBEFB4</Color>
+    <Color x:Key="DoneDark">#2F6B3F</Color>
+    <Color x:Key="TrackLight">#DCE6D8</Color>
+    <Color x:Key="TrackDark">#12211A</Color>
+    <Color x:Key="AccentTextLight">#1F6A3C</Color>
+    <Color x:Key="AccentTextDark">#A9E39A</Color>
+    <Color x:Key="ErrorLight">#A3261B</Color>
+    <Color x:Key="ErrorDark">#FFB4A8</Color>
+
+    <!-- The same in both themes -->
+    <Color x:Key="Ink">#22382A</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Leaf">#27794A</Color>
+    <Color x:Key="Sun">#FFD23F</Color>
+    <Color x:Key="Match">#7CC84B</Color>
+    <Color x:Key="DisabledFill">#C8D0C5</Color>
+    <Color x:Key="DisabledText">#46554A</Color>
+    <Color x:Key="Shade">#B3123024</Color>
+    <Color x:Key="DeepShade">#CC0B1D15</Color>
+
+    <!-- Bars -->
+    <Color x:Key="HappinessBar">#F0705A</Color>
+    <Color x:Key="EnergyBar">#F5B82E</Color>
+    <Color x:Key="HealthBar">#4FA83E</Color>
+    <Color x:Key="GrowthBar">#4A9CE8</Color>
+
+    <!-- Game boards -->
+    <Color x:Key="WaterTop">#7FDCF2</Color>
+    <Color x:Key="WaterBottom">#2F9FD0</Color>
+    <Color x:Key="GameTint">#CBEAF2</Color>
+    <Color x:Key="PaperBin">#7DB9F5</Color>
+    <Color x:Key="PlasticBin">#FFD23F</Color>
+    <Color x:Key="GlassBin">#7CC84B</Color>
+    <Color x:Key="OrganicBin">#E0A873</Color>
+
+</ResourceDictionary>
