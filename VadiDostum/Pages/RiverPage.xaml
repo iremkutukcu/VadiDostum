@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:MiniGamePage
+    x:Class="VadiDostum.Pages.RiverPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:app="clr-namespace:VadiDostum"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    xmlns:pages="clr-namespace:VadiDostum.Pages"
+    x:DataType="vm:RiverViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid>
+        <Image Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Color="{StaticResource Shade}" />
+
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="14" MaximumWidthRequest="560">
+            <controls:GameStatus />
+
+            <Grid Grid.Row="1" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*" RowSpacing="8" ColumnSpacing="8"
+                  BindableLayout.ItemsSource="{Binding Cells}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RiverCell">
+                        <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="6">
+                            <Border.Background>
+                                <LinearGradientBrush EndPoint="0,1">
+                                    <GradientStop Color="{StaticResource WaterTop}" Offset="0" />
+                                    <GradientStop Color="{StaticResource WaterBottom}" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding TapCommand, Source={RelativeSource AncestorType={x:Type vm:RiverViewModel}}, x:DataType=vm:RiverViewModel}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Image Source="{Binding Image}" IsVisible="{Binding IsFull}" Aspect="AspectFit" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="16,8">
+                <Label Text="{Binding Message}" HorizontalTextAlignment="Center" />
+            </Border>
+        </Grid>
+
+        <controls:GameResult />
+    </Grid>
+</pages:MiniGamePage>

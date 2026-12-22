@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VadiDostum.Pages.GamesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:app="clr-namespace:VadiDostum"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    x:DataType="vm:GamesViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Image Grid.RowSpan="3" Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Grid.RowSpan="3" Color="{StaticResource Shade}" />
+
+        <VerticalStackLayout Padding="14,16,14,10" Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Oyunlar" Style="{StaticResource PageTitle}" />
+                <Label Grid.Column="1" Text="{Binding EnergyText}" TextColor="{StaticResource White}" VerticalOptions="Center" />
+            </Grid>
+            <Border Style="{StaticResource Panel}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding Message}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Label Text="{Binding Message}" HorizontalTextAlignment="Center" />
+            </Border>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Games}" SelectionMode="None" Margin="14,0">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:GameCard">
+                    <Border Style="{StaticResource Panel}" Padding="0">
+                        <Grid ColumnDefinitions="104,*">
+                            <Grid BackgroundColor="{StaticResource GameTint}" RowDefinitions="*,*" Padding="10">
+                                <Image Source="{Binding Image1}" HeightRequest="78" />
+                                <Image Grid.Row="1" Source="{Binding Image2}" HeightRequest="78" />
+                            </Grid>
+                            <VerticalStackLayout Grid.Column="1" Padding="14,10,14,14" Spacing="4">
+                                <Label Text="{Binding Title}" Style="{StaticResource Title}" FontSize="22" />
+                                <Label Text="{Binding LevelText}" Style="{StaticResource Accent}" />
+                                <Label Text="{Binding Text}" FontSize="14" />
+                                <Button Text="Oyna (20 enerji)" Margin="0,6,0,0"
+                                        Command="{Binding PlayCommand, Source={RelativeSource AncestorType={x:Type vm:GamesViewModel}}, x:DataType=vm:GamesViewModel}"
+                                        CommandParameter="{Binding .}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <controls:BottomBar Grid.Row="2" Current="{x:Static app:Routes.Games}" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VadiDostum.Pages.AlbumPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:app="clr-namespace:VadiDostum"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    x:DataType="vm:AlbumViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <Image Grid.RowSpan="4" Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Grid.RowSpan="4" Color="{StaticResource Shade}" />
+
+        <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" FontSize="25" Margin="14,16,14,10" />
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Animals}" SelectionMode="None" Margin="14,0">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="11" VerticalItemSpacing="11" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="Henüz hayvan yok." TextColor="{StaticResource White}" HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:AlbumEntry">
+                    <Border Style="{StaticResource Panel}" Padding="10,8" HeightRequest="228">
+                        <VerticalStackLayout Spacing="2">
+                            <Image Source="{Binding Image}" HeightRequest="96" Opacity="0.2">
+                                <Image.Triggers>
+                                    <DataTrigger TargetType="Image" Binding="{Binding HasCome}" Value="True">
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                </Image.Triggers>
+                            </Image>
+                            <Label Text="{Binding Title}" Style="{StaticResource Title}" FontSize="19" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Text}" FontSize="14" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="2" Padding="14,8,14,10" Spacing="6">
+            <Border Style="{StaticResource Panel}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding ErrorMessage}" Value="">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
+            </Border>
+            <Button Text="Baştan başla" Style="{StaticResource PlainButton}" Command="{Binding RestartCommand}" />
+        </VerticalStackLayout>
+
+        <controls:BottomBar Grid.Row="3" Current="{x:Static app:Routes.Album}" />
+    </Grid>
+</ContentPage>

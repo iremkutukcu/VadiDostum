@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:MiniGamePage
+    x:Class="VadiDostum.Pages.SortPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:app="clr-namespace:VadiDostum"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    xmlns:services="clr-namespace:VadiDostum.Services"
+    xmlns:pages="clr-namespace:VadiDostum.Pages"
+    x:DataType="vm:SortViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid>
+        <Image Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Color="{StaticResource Shade}" />
+
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="14" MaximumWidthRequest="560">
+            <controls:GameStatus />
+
+            <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="14">
+                <Border Style="{StaticResource Panel}" Padding="16">
+                    <Grid RowDefinitions="*,Auto">
+                        <Image Source="{Binding ItemImage}" Aspect="AspectFit" />
+                        <Label Grid.Row="1" Text="{Binding ItemName}" Style="{StaticResource Title}" HorizontalOptions="Center" />
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="1" RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
+                    <Button Grid.Row="0" Grid.Column="0" Text="Kağıt" Style="{StaticResource BinButton}"
+                            BackgroundColor="{StaticResource PaperBin}"
+                            Command="{Binding SortCommand}" CommandParameter="{x:Static services:Catalog.Paper}" />
+                    <Button Grid.Row="0" Grid.Column="1" Text="Plastik" Style="{StaticResource BinButton}"
+                            BackgroundColor="{StaticResource PlasticBin}"
+                            Command="{Binding SortCommand}" CommandParameter="{x:Static services:Catalog.Plastic}" />
+                    <Button Grid.Row="1" Grid.Column="0" Text="Cam" Style="{StaticResource BinButton}"
+                            BackgroundColor="{StaticResource GlassBin}"
+                            Command="{Binding SortCommand}" CommandParameter="{x:Static services:Catalog.Glass}" />
+                    <Button Grid.Row="1" Grid.Column="1" Text="Organik" Style="{StaticResource BinButton}"
+                            BackgroundColor="{StaticResource OrganicBin}"
+                            Command="{Binding SortCommand}" CommandParameter="{x:Static services:Catalog.Organic}" />
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="16,8">
+                <Label Text="{Binding Message}" HorizontalTextAlignment="Center" />
+            </Border>
+        </Grid>
+
+        <controls:GameResult />
+    </Grid>
+</pages:MiniGamePage>

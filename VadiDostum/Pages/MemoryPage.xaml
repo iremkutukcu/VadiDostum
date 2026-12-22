@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages:MiniGamePage
+    x:Class="VadiDostum.Pages.MemoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:app="clr-namespace:VadiDostum"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    xmlns:pages="clr-namespace:VadiDostum.Pages"
+    x:DataType="vm:MemoryViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid>
+        <Image Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Color="{StaticResource Shade}" />
+
+        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="14" MaximumWidthRequest="560">
+            <controls:GameStatus />
+
+            <Grid Grid.Row="1" RowDefinitions="*,*,*,*" ColumnDefinitions="*,*,*,*" RowSpacing="9" ColumnSpacing="9"
+                  BindableLayout.ItemsSource="{Binding Cards}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CardView">
+                        <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}"
+                                Background="{StaticResource Leaf}" Stroke="{StaticResource White}"
+                                StrokeThickness="4" StrokeShape="RoundRectangle 16" Padding="4">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsFaceUp}" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource White}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsMatched}" Value="True">
+                                    <Setter Property="Stroke" Value="{StaticResource Match}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding FlipCommand, Source={RelativeSource AncestorType={x:Type vm:MemoryViewModel}}, x:DataType=vm:MemoryViewModel}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Image Source="{Binding Image}" IsVisible="{Binding IsFaceUp}" Aspect="AspectFit" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="16,8">
+                <Label Text="{Binding Message}" HorizontalTextAlignment="Center" />
+            </Border>
+        </Grid>
+
+        <controls:GameResult />
+    </Grid>
+</pages:MiniGamePage>

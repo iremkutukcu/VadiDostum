@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="VadiDostum.Controls.BottomBar"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Main menu at the bottom of the three main pages. -->
+    <Border Style="{StaticResource Panel}" StrokeShape="Rectangle" Padding="10,6">
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+
+            <Border x:Name="ValleyTab" Grid.Column="0" Style="{StaticResource Panel}" Padding="4"
+                    SemanticProperties.Description="Vadi sayfası">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnValleyTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Image Source="turtle_egg.png" HeightRequest="32" WidthRequest="32" />
+                    <Label Text="Vadi" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="GamesTab" Grid.Column="1" Style="{StaticResource Panel}" Padding="4"
+                    SemanticProperties.Description="Oyunlar sayfası">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnGamesTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Image Source="trash_sise.png" HeightRequest="32" WidthRequest="32" />
+                    <Label Text="Oyunlar" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="AlbumTab" Grid.Column="2" Style="{StaticResource Panel}" Padding="4"
+                    SemanticProperties.Description="Albüm sayfası">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAlbumTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Image Source="animal_kelebek.png" HeightRequest="32" WidthRequest="32" />
+                    <Label Text="Albüm" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+    </Border>
+</ContentView>

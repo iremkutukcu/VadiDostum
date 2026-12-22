@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VadiDostum.Pages.CreatePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    x:DataType="vm:CreateViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="valley_clean.png" Aspect="AspectFill" />
+
+        <!-- While the saved game is loading, or if it cannot be opened -->
+        <VerticalStackLayout VerticalOptions="Center" Padding="30" Spacing="16">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Border IsVisible="{Binding CanRetry}" Style="{StaticResource Panel}" Padding="20">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
+                    <Button Text="Tekrar dene" Command="{Binding LoadCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <ScrollView IsVisible="{Binding IsFormVisible}">
+            <VerticalStackLayout Padding="18,24" Spacing="14" MaximumWidthRequest="480">
+
+                <Border Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="22,6">
+                    <Label Text="Yumurtanı seç" Style="{StaticResource Title}" FontSize="30" />
+                </Border>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" BindableLayout.ItemsSource="{Binding Eggs}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:EggChoice">
+                            <Border Style="{StaticResource Panel}" Padding="4,8" StrokeThickness="5"
+                                    Grid.Column="{Binding Column}"
+                                    SemanticProperties.Description="{Binding Species.Name}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Sun}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding SelectEggCommand, Source={RelativeSource AncestorType={x:Type vm:CreateViewModel}}, x:DataType=vm:CreateViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout>
+                                    <Image Source="{Binding EggImage}" HeightRequest="84" />
+                                    <Label Text="{Binding Species.Name}" Style="{StaticResource Title}" FontSize="19" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </Grid>
+
+                <Border Style="{StaticResource Panel}" Padding="18">
+                    <VerticalStackLayout Spacing="6">
+                        <Image Source="{Binding SelectedEgg.BabyImage}" HeightRequest="140" />
+                        <Label Text="{Binding SelectedEgg.Species.Name}" Style="{StaticResource Title}" FontSize="28" HorizontalOptions="Center" />
+                        <Label Text="{Binding SelectedEgg.Species.Personality}" FontSize="16" HorizontalTextAlignment="Center" />
+                        <Border Style="{StaticResource SoftPanel}" HorizontalOptions="Center" Padding="14,5">
+                            <Label Text="{Binding SelectedEgg.Species.Power}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Panel}" Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Text="Adı" FontSize="17" VerticalOptions="Center" />
+                            <Entry Grid.Column="1" Text="{Binding Name}" Placeholder="Bir isim yaz" MaxLength="12"
+                                   ReturnCommand="{Binding StartCommand}" />
+                        </Grid>
+                        <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding ErrorMessage}" Value="">
+                                    <Setter Property="IsVisible" Value="False" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Button Text="Vadiye git" Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
