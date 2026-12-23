@@ -158,7 +158,7 @@
                 <DataTemplate x:DataType="vm:FurnitureOffer">
                     <Border Style="{StaticResource Panel}" Padding="5"
                             Grid.Row="{Binding Row}" Grid.Column="{Binding Column}">
-                        <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,*" RowSpacing="3">
+                        <Grid RowDefinitions="*,Auto" ColumnDefinitions="2*,3*" RowSpacing="3">
                             <Image Source="{Binding Type.Image}" Aspect="AspectFit" />
                             <Label Grid.Column="1" Text="{Binding Type.Name}" Style="{StaticResource Small}"
                                    HorizontalOptions="Center" VerticalOptions="Center" />
