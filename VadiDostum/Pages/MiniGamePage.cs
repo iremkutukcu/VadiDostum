@@ -24,6 +24,8 @@ public abstract class MiniGamePage : ContentPage
     protected override void OnDisappearing()
     {
         _timer?.Stop();
+        // The back arrow of the Windows title bar closes the page without the buttons of the game.
+        if (!_viewModel.IsOver) _viewModel.GiveUpCommand.Execute(null);
         base.OnDisappearing();
     }
 
