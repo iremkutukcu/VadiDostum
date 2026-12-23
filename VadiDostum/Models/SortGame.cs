@@ -38,7 +38,7 @@ public class SortGame : MiniGame
         foreach (var item in Items) item.Position += 1 / (SecondsToCross[Level - 1] * TicksPerSecond);
 
         if (Items[^1].Position >= Gap) AddItem();
-        if (Items[0].Position >= 1) MakeMistake("Bandın sonuna geldi.");
+        if (Items[0].Position >= 1) MakeMistake("Kaçtı!");
     }
 
     public void Sort(string bin)
@@ -57,7 +57,7 @@ public class SortGame : MiniGame
 
     private void MakeMistake(string reason)
     {
-        Message = $"{reason} {CurrentTrash.Name}: {CurrentTrash.Bin} kutusu.";
+        Message = $"{reason} {CurrentTrash.Name}: {CurrentTrash.Bin}.";
         EndCombo();
         Lives--;
         RemoveFirst();

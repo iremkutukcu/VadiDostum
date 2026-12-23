@@ -24,4 +24,27 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet workload install maui
       - run: dotnet build VadiDostum/VadiDostum.csproj -c Release -f net10.0-windows10.0.19041.0
+      # Opens the app for real and fails if it closes by itself.
+      - name: Start the app on Windows
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem VadiDostum/bin/Release -Recurse -Filter VadiDostum.exe | Select-Object -First 1
+          $app = Start-Process $exe.FullName -PassThru
+          Start-Sleep -Seconds 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $picture = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+          [System.Drawing.Graphics]::FromImage($picture).CopyFromScreen(0, 0, 0, 0, $picture.Size)
+          $picture.Save("$pwd/windows.png")
+          if ($app.HasExited) {
+            Get-WinEvent -LogName Application -MaxEvents 15 | Format-List TimeCreated, ProviderName, Message
+            throw "The app closed with code $($app.ExitCode)"
+          }
+          Stop-Process $app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screenshot
+          path: windows.png
+          if-no-files-found: ignore
       - run: dotnet build VadiDostum/VadiDostum.csproj -c Release -f net10.0-android
