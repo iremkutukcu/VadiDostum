@@ -15,21 +15,32 @@
         <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="14" MaximumWidthRequest="560">
             <controls:GameStatus />
 
-            <Grid Grid.Row="1" RowDefinitions="*,*,*,*,*" ColumnDefinitions="*,*,*" RowSpacing="8" ColumnSpacing="8"
-                  BindableLayout.ItemsSource="{Binding Cells}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="vm:RiverCell">
-                        <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}"
-                                Style="{StaticResource Panel}" Background="{StaticResource Water}" Padding="6">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer
-                                    Command="{Binding TapCommand, Source={RelativeSource AncestorType={x:Type vm:RiverViewModel}}, x:DataType=vm:RiverViewModel}"
-                                    CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
-                            <Image Source="{Binding Image}" IsVisible="{Binding IsFull}" Aspect="AspectFit" />
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
+            <!-- The river has a fixed size and is scaled to the window, like the valley. -->
+            <Grid x:Name="BoardArea" Grid.Row="1" SizeChanged="OnBoardAreaSizeChanged">
+                <Border x:Name="BoardFrame" Style="{StaticResource Panel}" Padding="0" HorizontalOptions="Center" VerticalOptions="Center">
+                    <AbsoluteLayout>
+                        <AbsoluteLayout x:Name="Board" AnchorX="0" AnchorY="0" IsClippedToBounds="True"
+                                        AbsoluteLayout.LayoutBounds="{x:Static vm:SceneLayout.RiverBounds}">
+                            <Image Source="river_water.png" Aspect="Fill" AbsoluteLayout.LayoutBounds="0,-480,372,960" TranslationY="{Binding WaterY}" />
+                            <Image Source="river_banks.png" Aspect="Fill" AbsoluteLayout.LayoutBounds="0,0,372,480" />
+
+                            <AbsoluteLayout AbsoluteLayout.LayoutBounds="0,0,372,480" BindableLayout.ItemsSource="{Binding Pictures}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MovingPicture">
+                                        <Image Source="{Binding Image}" TranslationX="{Binding X}" TranslationY="{Binding Y}"
+                                               WidthRequest="{x:Static vm:SceneLayout.MovingSize}" HeightRequest="{x:Static vm:SceneLayout.MovingSize}">
+                                            <Image.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding TapCommand, Source={RelativeSource AncestorType={x:Type vm:RiverViewModel}}, x:DataType=vm:RiverViewModel}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Image.GestureRecognizers>
+                                        </Image>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </AbsoluteLayout>
+                        </AbsoluteLayout>
+                    </AbsoluteLayout>
+                </Border>
             </Grid>
 
             <Border Grid.Row="2" Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="16,8">

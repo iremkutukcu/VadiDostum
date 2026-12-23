@@ -18,6 +18,9 @@
             <Border Style="{StaticResource Panel}" Padding="14,6">
                 <Label Text="{Binding ProgressText}" Style="{StaticResource Title}" FontSize="22" />
             </Border>
+            <Border Grid.Column="1" Style="{StaticResource Chip}" Padding="10,4" HorizontalOptions="Center" IsVisible="{Binding IsComboOn}">
+                <Label Text="Kombo x2" Style="{StaticResource Title}" FontSize="22" />
+            </Border>
             <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="14,6">
                 <Label Text="{Binding LimitText}" Style="{StaticResource Title}" FontSize="22" />
             </Border>

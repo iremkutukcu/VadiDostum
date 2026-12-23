@@ -2,30 +2,30 @@ using VadiDostum.Services;
 
 namespace VadiDostum.Models;
 
-/// <summary>Tap the trash before it floats away. Do not tap the animals.</summary>
+/// <summary>Tap the trash before the river carries it away. Do not tap the animals.</summary>
 public class RiverGame : MiniGame
 {
-    public const int Rows = 5;
-    public const int Columns = 3;
+    public const int Lanes = 4;
     private const int TotalTicks = 30 * TicksPerSecond;
     private const int AnimalChancePercent = 30;
+    private const int AnimalPenalty = 2;
 
-    private static readonly int[] Targets = [8, 13, 18];
-    private static readonly int[] LifeTicks = [17, 13, 10];
-    private static readonly int[] SpawnTicks = [7, 5, 4];
+    // One number for each level.
+    private static readonly int[] Targets = [12, 20, 28];
+    private static readonly double[] SecondsToCross = [4.5, 3.6, 2.8];
+    private static readonly double[] SecondsBetween = [0.7, 0.55, 0.42];
     private static readonly string[] RiverAnimals = ["balik", "kurbaga"];
 
     private int _ticksLeft = TotalTicks;
+    private int _ticksToNext = 1;
+    private int _lastLane;
 
     public RiverGame(int level, Random? random = null) : base(level, random)
     {
         Message = "Yalnızca çöplere dokun!";
     }
 
-    /// <summary>One entry for each cell. Null means empty water.</summary>
-    public Floater?[] Cells { get; } = new Floater?[Rows * Columns];
-
-    public int Score { get; private set; }
+    public List<MovingItem> Items { get; } = [];
     public int Target => Targets[Level - 1];
 
     public override GameKind Kind => GameKind.River;
@@ -39,47 +39,48 @@ public class RiverGame : MiniGame
         if (IsOver) return;
         _ticksLeft--;
 
-        for (int i = 0; i < Cells.Length; i++)
-        {
-            var floater = Cells[i];
-            if (floater is null) continue;
-            floater.TicksLeft--;
-            if (floater.TicksLeft <= 0) Cells[i] = null;
-        }
+        foreach (var item in Items) item.Position += 1 / (SecondsToCross[Level - 1] * TicksPerSecond);
 
-        if (_ticksLeft % SpawnTicks[Level - 1] == 0) AddFloater();
-        if (_ticksLeft <= 0) Finish(false);
+        if (Items.Any(i => i.Position >= 1 && !i.IsAnimal))
+        {
+            EndCombo();
+            Message = "Bir çöp kaçtı!";
+        }
+        Items.RemoveAll(i => i.Position >= 1);
+
+        _ticksToNext--;
+        if (_ticksToNext == 0) AddItem();
+        if (_ticksLeft == 0) Finish(false);
     }
 
-    public void Tap(int cell)
+    public void Tap(MovingItem item)
     {
-        if (IsOver || Cells[cell] is not { } floater) return;
+        if (IsOver || !Items.Remove(item)) return;
 
-        Cells[cell] = null;
-        Score = Math.Max(0, Score + (floater.IsAnimal ? -2 : 1));
-        Message = floater.IsAnimal ? "Dikkat, o bir canlıydı! -2" : "Topladın! +1";
+        if (item.IsAnimal)
+        {
+            EndCombo();
+            LosePoints(AnimalPenalty);
+            Message = $"Dikkat, o bir canlıydı! -{AnimalPenalty}";
+        }
+        else
+        {
+            Message = $"Topladın! +{AddPoints()}";
+        }
         if (Score >= Target) Finish(true);
     }
 
-    private void AddFloater()
+    private void AddItem()
     {
-        var empty = Enumerable.Range(0, Cells.Length).Where(i => Cells[i] is null).ToList();
-        if (empty.Count == 0) return;
+        _ticksToNext = (int)(SecondsBetween[Level - 1] * TicksPerSecond);
 
+        // Never the same lane twice in a row, so the pictures do not cover each other.
+        _lastLane = (_lastLane + Random.Next(1, Lanes)) % Lanes;
         bool isAnimal = Random.Next(100) < AnimalChancePercent;
         string image = isAnimal
             ? $"animal_{RiverAnimals[Random.Next(RiverAnimals.Length)]}.png"
             : Catalog.Trash[Random.Next(Catalog.Trash.Count)].Image;
 
-        int cell = empty[Random.Next(empty.Count)];
-        Cells[cell] = new Floater { Image = image, IsAnimal = isAnimal, TicksLeft = LifeTicks[Level - 1] };
+        Items.Add(new MovingItem { Image = image, Lane = _lastLane, IsAnimal = isAnimal });
     }
-}
-
-/// <summary>Something floating in the river.</summary>
-public class Floater
-{
-    public string Image { get; init; } = "";
-    public bool IsAnimal { get; init; }
-    public int TicksLeft { get; set; }
 }

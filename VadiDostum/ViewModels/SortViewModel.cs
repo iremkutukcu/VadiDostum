@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using VadiDostum.Models;
@@ -7,6 +8,9 @@ namespace VadiDostum.ViewModels;
 
 public partial class SortViewModel : MiniGameViewModel
 {
+    private const double BeltSpeed = 3;
+    private const double BeltStripe = 24;
+
     public SortViewModel(GameSession session)
         : base(session, level => new SortGame(level), GameKind.Sort)
     {
@@ -15,8 +19,15 @@ public partial class SortViewModel : MiniGameViewModel
 
     private SortGame Belt => (SortGame)Game;
 
-    [ObservableProperty] private string _itemImage = "";
+    public ObservableCollection<MovingPicture> Pictures { get; } = [];
+
     [ObservableProperty] private string _itemName = "";
+
+    /// <summary>How far the stripes of the belt have moved. After one stripe they start again.</summary>
+    [ObservableProperty] private double _beltX;
+
+    /// <summary>Place of the arrow above the first item.</summary>
+    [ObservableProperty] private double _arrowX;
 
     [RelayCommand(AllowConcurrentExecutions = true)]
     private Task SortAsync(string bin)
@@ -27,7 +38,9 @@ public partial class SortViewModel : MiniGameViewModel
 
     protected override void ShowBoard()
     {
-        ItemImage = Belt.CurrentItem.Image;
-        ItemName = Belt.CurrentItem.Name;
+        MovingPicture.Update(Pictures, Belt.Items, SceneLayout.OnBelt);
+        ItemName = Belt.CurrentTrash.Name;
+        ArrowX = SceneLayout.OnBelt(Belt.Items[0]).X;
+        BeltX = (BeltX + BeltSpeed) % BeltStripe;
     }
 }

@@ -5,7 +5,7 @@ namespace VadiDostum.Models;
 /// <summary>Find the matching pairs before the moves run out.</summary>
 public class MemoryGame : MiniGame
 {
-    private const int LookTicks = 12;
+    private const int LookTicks = TicksPerSecond * 6 / 5;
 
     private static readonly int[] PairCounts = [4, 6, 8];
     private static readonly int[] MoveLimits = [10, 15, 20];

@@ -8,4 +8,7 @@ public partial class SortPage : MiniGamePage
     {
         InitializeComponent();
     }
+
+    private void OnBoardAreaSizeChanged(object? sender, EventArgs e) =>
+        SceneLayout.Fit(Board, BoardFrame, SceneLayout.BeltBounds, BoardArea.Width, BoardArea.Height);
 }

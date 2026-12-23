@@ -8,4 +8,7 @@ public partial class RiverPage : MiniGamePage
     {
         InitializeComponent();
     }
+
+    private void OnBoardAreaSizeChanged(object? sender, EventArgs e) =>
+        SceneLayout.Fit(Board, BoardFrame, SceneLayout.RiverBounds, BoardArea.Width, BoardArea.Height);
 }

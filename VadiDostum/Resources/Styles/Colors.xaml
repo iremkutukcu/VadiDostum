@@ -57,7 +57,6 @@
     <Color x:Key="GrowthBar">#B39CE2</Color>
 
     <!-- Game boards -->
-    <Color x:Key="Water">#BCDCF8</Color>
     <Color x:Key="PaperBin">#94BFF0</Color>
     <Color x:Key="PlasticBin">#FCD978</Color>
     <Color x:Key="GlassBin">#98D0B4</Color>

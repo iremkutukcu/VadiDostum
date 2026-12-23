@@ -1,3 +1,5 @@
+using VadiDostum.Models;
+
 namespace VadiDostum.ViewModels;
 
 public enum SceneItemKind { Animal, Plant, EmptyPlot, Trash }
@@ -6,7 +8,7 @@ public enum SceneItemKind { Animal, Plant, EmptyPlot, Trash }
 public record SceneItem(SceneItemKind Kind, int Number, string Image, string Description, Rect Bounds);
 
 /// <summary>
-/// Where things stand in the valley and in the cottage. Both pictures have a fixed size,
+/// Where things stand in the valley, the cottage, the river and on the belt. Every picture has a fixed size,
 /// so every position is a simple number. Fit() then scales the whole picture to the window.
 /// </summary>
 public static class SceneLayout
@@ -18,6 +20,11 @@ public static class SceneLayout
 
     public static readonly Rect ValleyBounds = new(0, 0, 372, 540);
     public static readonly Rect RoomBounds = new(0, 0, 372, 336);
+    public static readonly Rect RiverBounds = new(0, 0, 372, 480);
+    public static readonly Rect BeltBounds = new(0, 0, 372, 330);
+
+    /// <summary>Size of the pictures that move in the river and on the belt.</summary>
+    public const double MovingSize = 78;
 
     // Bottom centre of each plot.
     private static readonly Point[] Plots =
@@ -62,6 +69,20 @@ public static class SceneLayout
     public static Rect EmptyPlot(int plot) => new(Plots[plot].X - 34, Plots[plot].Y - 44, 68, 44);
 
     public static Rect FurnitureOf(string code) => Furniture[code];
+
+    /// <summary>In the river things move down, from above the picture to below it, and swing a little.</summary>
+    public static Point InRiver(MovingItem item)
+    {
+        const double bank = 28;
+        double laneWidth = (RiverBounds.Width - 2 * bank - MovingSize) / (RiverGame.Lanes - 1);
+        double swing = 5 * Math.Sin(item.Position * 12);
+        return new(bank + item.Lane * laneWidth + swing,
+            item.Position * (RiverBounds.Height + MovingSize) - MovingSize);
+    }
+
+    /// <summary>On the belt things move from the left side to the hole on the right.</summary>
+    public static Point OnBelt(MovingItem item) =>
+        new(item.Position * (BeltBounds.Width - 48 + MovingSize) - MovingSize, 135);
 
     /// <summary>Makes the scene as large as the free area allows and wraps the frame around it.</summary>
     public static void Fit(View scene, View frame, Rect size, double width, double height)

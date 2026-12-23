@@ -34,11 +34,11 @@ public partial class GamesViewModel : ObservableObject
 
         Games.Clear();
         AddGame(valley, GameKind.River, "Nehir temizliği", Routes.River, "trash_sise.png", "animal_balik.png",
-            "Nehirden geçen çöplere, kaybolmadan dokun. Hayvanlara dokunursan puanın düşer.");
+            "Suyla akan çöplere kaçmadan dokun, hayvanlara dokunma. Üst üste toplarsan puanın ikiye katlanır.");
         AddGame(valley, GameKind.Memory, "Doğa hafızası", Routes.Memory, "animal_kelebek.png", "animal_kirpi.png",
             "Kartları çevir, aynı canlıları eşleştir. Hamle sayın sınırlı.");
         AddGame(valley, GameKind.Sort, "Atık bandı", Routes.Sort, "trash_kavanoz.png", "trash_muz.png",
-            "Atığı süre dolmadan doğru kutuya gönder. Üç hakkın var.");
+            "Atık bandın sonuna varmadan kutusunu seç. Üç hakkın var, üst üste bilirsen puanın katlanır.");
     }
 
     private void AddGame(Valley valley, GameKind kind, string title, string route, string image1, string image2, string text)

@@ -17,12 +17,35 @@
             <controls:GameStatus />
 
             <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="14">
-                <Border Style="{StaticResource Panel}" Padding="16">
-                    <Grid RowDefinitions="*,Auto">
-                        <Image Source="{Binding ItemImage}" Aspect="AspectFit" />
-                        <Label Grid.Row="1" Text="{Binding ItemName}" Style="{StaticResource Title}" HorizontalOptions="Center" />
-                    </Grid>
-                </Border>
+                <!-- The belt has a fixed size and is scaled to the window, like the valley. -->
+                <Grid x:Name="BoardArea" SizeChanged="OnBoardAreaSizeChanged">
+                    <Border x:Name="BoardFrame" Style="{StaticResource Panel}" Padding="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <AbsoluteLayout>
+                            <AbsoluteLayout x:Name="Board" AnchorX="0" AnchorY="0" IsClippedToBounds="True"
+                                            AbsoluteLayout.LayoutBounds="{x:Static vm:SceneLayout.BeltBounds}">
+                                <Image Source="belt_room.png" Aspect="Fill" AbsoluteLayout.LayoutBounds="0,0,372,330" />
+                                <Image Source="belt_top.png" Aspect="Fill" AbsoluteLayout.LayoutBounds="-24,207,420,15" TranslationX="{Binding BeltX}" />
+
+                                <AbsoluteLayout AbsoluteLayout.LayoutBounds="0,0,372,330" BindableLayout.ItemsSource="{Binding Pictures}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:MovingPicture">
+                                            <Image Source="{Binding Image}" TranslationX="{Binding X}" TranslationY="{Binding Y}"
+                                                   WidthRequest="{x:Static vm:SceneLayout.MovingSize}" HeightRequest="{x:Static vm:SceneLayout.MovingSize}" />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </AbsoluteLayout>
+
+                                <!-- Shows which item is the first one -->
+                                <Image Source="belt_arrow.png" AbsoluteLayout.LayoutBounds="24,102,30,27" TranslationX="{Binding ArrowX}" />
+                                <Image Source="belt_end.png" Aspect="Fill" AbsoluteLayout.LayoutBounds="312,105,60,168" />
+                                <Border Style="{StaticResource Panel}" Padding="14,2" AbsoluteLayout.LayoutBounds="0.5,276,AutoSize,AutoSize"
+                                        AbsoluteLayout.LayoutFlags="XProportional">
+                                    <Label Text="{Binding ItemName}" Style="{StaticResource Title}" FontSize="26" />
+                                </Border>
+                            </AbsoluteLayout>
+                        </AbsoluteLayout>
+                    </Border>
+                </Grid>
                 <Grid Grid.Row="1" RowDefinitions="Auto,Auto" ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
                     <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource ButtonBase3D}">
                         <Button Text="Kağıt" Style="{StaticResource BinButton}"

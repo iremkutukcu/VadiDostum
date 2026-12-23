@@ -29,11 +29,12 @@ public abstract partial class MiniGameViewModel : ObservableObject
     [ObservableProperty] private string _limitText = "";
     [ObservableProperty] private double _limitLeft = 1;
     [ObservableProperty] private string _message = "";
+    [ObservableProperty] private bool _isComboOn;
     [ObservableProperty] private bool _isOver;
     [ObservableProperty] private string _resultTitle = "";
     [ObservableProperty] private string _resultText = "";
 
-    /// <summary>The timer of the page calls this ten times a second.</summary>
+    /// <summary>The timer of the page calls this 25 times a second.</summary>
     public Task TickAsync()
     {
         if (IsOver) return Task.CompletedTask;
@@ -50,6 +51,7 @@ public abstract partial class MiniGameViewModel : ObservableObject
         LimitText = _game.LimitText;
         LimitLeft = _game.LimitLeft;
         Message = _game.Message;
+        IsComboOn = _game.IsComboOn;
         ShowBoard();
     }
 

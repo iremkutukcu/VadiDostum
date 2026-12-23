@@ -36,9 +36,9 @@ The game always opens in its light pastel theme. A button at the bottom of the c
 | `ValleyPage` | The pet, the valley, daily goals, planting, events and decisions |
 | `CottagePage` | Brew tea from the plants of the valley, buy furniture for the room |
 | `GamesPage` | The list of mini games |
-| `RiverPage` | Tap the trash in the river, not the animals |
+| `RiverPage` | Tap the trash that floats down the river, not the animals |
 | `MemoryPage` | Find the pairs with a limited number of moves |
-| `SortPage` | Send waste to the right bin before the time is up |
+| `SortPage` | Send waste to the right bin before it reaches the end of the belt |
 | `AlbumPage` | The neighbours, their friendship hearts, and how to meet the others |
 | `CharacterPage` | Details, nature and growth of the pet, its colour and accessory, starting again |
 | `DiaryPage` | The life of the pet: decisions, growing up, new neighbours |
