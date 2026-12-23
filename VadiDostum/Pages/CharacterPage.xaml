@@ -27,6 +27,16 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <!-- What the decisions made of it -->
+                <Border Style="{StaticResource Panel}" Padding="16,12">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Huyu" Style="{StaticResource Title}" FontSize="24" />
+                        <Label Text="{Binding Nature}" />
+                        <Label Text="{Binding Traits}" Style="{StaticResource Accent}" />
+                        <Button Text="Yaşam günlüğünü oku" Command="{Binding OpenDiaryCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
                 <!-- How it looks: the player chooses -->
                 <Border Style="{StaticResource Panel}" Padding="12">
                     <VerticalStackLayout Spacing="8">

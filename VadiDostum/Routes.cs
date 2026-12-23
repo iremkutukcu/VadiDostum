@@ -12,6 +12,7 @@ public static class Routes
 
     // Without "//" the page opens on top of the current one.
     public const string Cottage = "cottage";
+    public const string Diary = "diary";
     public const string River = "river";
     public const string Memory = "memory";
     public const string Sort = "sort";

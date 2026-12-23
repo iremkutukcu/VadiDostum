@@ -7,7 +7,7 @@ using VadiDostum.Services;
 
 namespace VadiDostum.ViewModels;
 
-/// <summary>Main page: the pet, the valley, the daily goals and the morning event.</summary>
+/// <summary>Main page: the pet, the valley, the daily goals and the events.</summary>
 public partial class ValleyViewModel : ObservableObject
 {
     private readonly GameSession _session;
@@ -45,6 +45,15 @@ public partial class ValleyViewModel : ObservableObject
     [ObservableProperty] private bool _isEventOpen;
     [ObservableProperty] private string _eventTitle = "";
     [ObservableProperty] private string _eventText = "";
+    [ObservableProperty] private string? _eventImage;
+    [ObservableProperty] private string _eventBudget = "";
+
+    // The same panel first shows the choices, then the result.
+    [ObservableProperty] private bool _isResultShown;
+    [ObservableProperty] private string _resultText = "";
+    [ObservableProperty] private string _resultChanges = "";
+    [ObservableProperty] private string _resultTrait = "";
+    [ObservableProperty] private bool _isStoryOpen;
 
     /// <summary>Copies the state of the valley to the properties that the page shows.</summary>
     public void Refresh()
@@ -151,7 +160,32 @@ public partial class ValleyViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private Task ChooseOptionAsync(EventChoice choice) => DoAsync(valley => valley.ChooseOption(choice.Option));
+    private Task ChooseOptionAsync(EventChoice choice) => DoAsync(valley =>
+    {
+        if (valley.ChooseOption(choice.Option) is not { } outcome) return "Bunu şimdi yapamayız.";
+
+        IsResultShown = true;
+        ResultText = outcome.Text;
+        ResultChanges = outcome.Changes;
+        IsStoryOpen = outcome.Later is not null;
+        ResultTrait = choice.Option.Trait switch
+        {
+            Trait.Kind => "Şefkat +1",
+            Trait.Brave => "Cesaret +1",
+            _ => "Akıl +1"
+        };
+
+        // The decision may also have brought news, for example a new neighbour.
+        var lastLine = valley.Diary[^1];
+        return lastLine.EventCode == "" ? lastLine.Text : "Bunu günlüğüme yazdım!";
+    });
+
+    [RelayCommand]
+    private void CloseResult()
+    {
+        IsResultShown = false;
+        Refresh();
+    }
 
     /// <summary>Every action works the same way: change the valley, show it, save it.</summary>
     private async Task DoAsync(Func<Valley, string> action)
@@ -228,16 +262,25 @@ public partial class ValleyViewModel : ObservableObject
                 SceneItems.Insert(i, items[i]);
     }
 
+    /// <summary>The player sees the price and the risk, but not what will happen.</summary>
+    private static string HintFor(Valley valley, EventOption option) => option.Risk == 0
+        ? option.PriceText
+        : $"{option.PriceText}, risk %{valley.RiskOf(option)}";
+
     private void ShowEvent(Valley valley)
     {
+        IsEventOpen = IsResultShown || valley.CurrentEvent is not null;
+        if (IsResultShown) return;
+
         EventChoices.Clear();
-        IsEventOpen = valley.CurrentEvent is not null;
         if (valley.CurrentEvent is not { } current) return;
 
         EventTitle = current.Title;
         EventText = current.Text;
+        EventImage = current.Image;
+        EventBudget = $"Kesende {valley.Pet.Seeds} tohum, sende {valley.Pet.Energy} enerji var";
         foreach (var option in current.Options)
-            EventChoices.Add(new EventChoice(option, valley.CanChoose(option)));
+            EventChoices.Add(new EventChoice(option, HintFor(valley, option), valley.CanChoose(option)));
     }
 }
 
@@ -249,4 +292,4 @@ public record Stat(string Name, int Value)
 
 public record PlantOffer(PlantType Plant, string PriceText);
 
-public record EventChoice(EventOption Option, bool IsPossible);
+public record EventChoice(EventOption Option, string Hint, bool IsPossible);

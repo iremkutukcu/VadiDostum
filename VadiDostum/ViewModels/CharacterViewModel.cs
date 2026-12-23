@@ -21,6 +21,8 @@ public partial class CharacterViewModel : ObservableObject
     [ObservableProperty] private string _speciesAndStage = "";
     [ObservableProperty] private string _personality = "";
     [ObservableProperty] private string _power = "";
+    [ObservableProperty] private string _nature = "";
+    [ObservableProperty] private string _traits = "";
 
     [ObservableProperty] private List<LookChoice> _colors = [];
     [ObservableProperty] private List<LookChoice> _accessories = [];
@@ -52,6 +54,8 @@ public partial class CharacterViewModel : ObservableObject
         SpeciesAndStage = $"{species.Name}, {pet.StageName}";
         Personality = species.Personality;
         Power = species.Power;
+        Nature = pet.Nature;
+        Traits = $"Şefkat {pet.Kindness}, cesaret {pet.Bravery}, akıl {pet.Cleverness}";
 
         Colors = Catalog.Colors.Select((option, i) => new LookChoice(
             option, i, $"{pet.Species}_{option.Code}_baby_happy.png", option.Code == pet.Color)).ToList();
@@ -106,6 +110,9 @@ public partial class CharacterViewModel : ObservableObject
             ErrorMessage = "Görünüm kaydedilemedi. Lütfen tekrar dene.";
         }
     }
+
+    [RelayCommand]
+    private Task OpenDiaryAsync() => Shell.Current.GoToAsync(Routes.Diary);
 
     [RelayCommand]
     private async Task RestartAsync()

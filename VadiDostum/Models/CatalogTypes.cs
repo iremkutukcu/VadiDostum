@@ -40,8 +40,3 @@ public enum RequestKind { Tea, Water, Game }
 
 /// <summary>A small wish of a neighbour. Target is a tea, a plant or a game.</summary>
 public record NeighbourRequest(RequestKind Kind, string Target, string Text);
-
-/// <summary>One answer to a morning event and what it changes.</summary>
-public record EventOption(string Text, string Effect, int Seeds = 0, int Energy = 0, int Happiness = 0, int Health = 0);
-
-public record ValleyEvent(string Title, string Text, List<EventOption> Options);

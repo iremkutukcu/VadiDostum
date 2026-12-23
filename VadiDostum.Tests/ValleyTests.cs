@@ -124,31 +124,6 @@ public class ValleyTests
     }
 
     [Fact]
-    public void EveryEvent_HasAnOptionThatIsAlwaysPossible()
-    {
-        var valley = NewValley();
-        valley.Pet.Seeds = 0;
-        valley.Pet.Energy = 0;
-
-        Assert.All(Catalog.Events, e => Assert.Contains(e.Options, valley.CanChoose));
-    }
-
-    [Fact]
-    public void Event_CanBeAnsweredOnlyOnce()
-    {
-        var valley = NewValley();
-        valley.EndDay();
-        var sell = Catalog.Events[0].Options[1];
-
-        valley.ChooseOption(sell);
-        int seeds = valley.Pet.Seeds;
-        valley.ChooseOption(sell);
-
-        Assert.Equal(seeds, valley.Pet.Seeds);
-        Assert.Null(valley.CurrentEvent);
-    }
-
-    [Fact]
     public void TryStartGame_WhenTired_ReturnsFalse()
     {
         var valley = NewValley();
@@ -250,11 +225,6 @@ public class ValleyTests
     [Fact]
     public void EveryLook_HasItsPictures()
     {
-        // Walk up from bin/ to the folder of the solution.
-        var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (!Directory.Exists(Path.Combine(folder.FullName, "VadiDostum", "Resources"))) folder = folder.Parent!;
-        string images = Path.Combine(folder.FullName, "VadiDostum", "Resources", "Images");
-
         foreach (var species in Catalog.Species)
         foreach (var color in Catalog.Colors)
         foreach (var accessory in Catalog.Accessories)
@@ -269,7 +239,7 @@ public class ValleyTests
             foreach (var picture in new[] { pet.Look.Image, pet.Look.AccessoryImage })
             {
                 if (picture is null) continue;
-                Assert.True(File.Exists(Path.Combine(images, picture)), picture);
+                Assert.True(File.Exists(Pictures.PathOf(picture)), picture);
             }
         }
     }

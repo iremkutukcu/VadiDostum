@@ -214,25 +214,47 @@
 
         <controls:BottomBar Grid.Row="4" Current="{x:Static app:Routes.Valley}" />
 
-        <!-- Morning event -->
+        <!-- Event: first the choices, then the result -->
         <Grid Grid.RowSpan="5" IsVisible="{Binding IsEventOpen}" BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="20">
-            <Border Style="{StaticResource Panel}" Padding="20" VerticalOptions="Center" MaximumWidthRequest="380">
-                <VerticalStackLayout Spacing="12">
-                    <Label Text="{Binding EventTitle}" Style="{StaticResource Title}" FontSize="32" />
-                    <Label Text="{Binding EventText}" FontSize="22" />
-                    <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding EventChoices}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:EventChoice">
-                                <VerticalStackLayout Spacing="2">
-                                    <Button Text="{Binding Option.Text}" IsEnabled="{Binding IsPossible}"
-                                            Command="{Binding ChooseOptionCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}"
-                                            CommandParameter="{Binding .}" />
-                                    <Label Text="{Binding Option.Effect}" Style="{StaticResource Accent}" HorizontalOptions="Center" />
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
+            <Border Style="{StaticResource Panel}" Padding="20,14" VerticalOptions="Center" MaximumWidthRequest="380">
+                <Grid>
+                    <VerticalStackLayout Spacing="10">
+                        <VerticalStackLayout.Triggers>
+                            <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding IsResultShown}" Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </VerticalStackLayout.Triggers>
+                        <Border Style="{StaticResource SoftPanel}" Padding="14,8" HorizontalOptions="Center">
+                            <Image Source="{Binding EventImage}" HeightRequest="96" WidthRequest="96" />
+                        </Border>
+                        <Label Text="{Binding EventTitle}" Style="{StaticResource Title}" FontSize="30" HorizontalOptions="Center" />
+                        <Label Text="{Binding EventText}" FontSize="22" />
+                        <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding EventChoices}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:EventChoice">
+                                    <VerticalStackLayout Spacing="1">
+                                        <Button Text="{Binding Option.Text}" IsEnabled="{Binding IsPossible}"
+                                                Command="{Binding ChooseOptionCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}"
+                                                CommandParameter="{Binding .}" />
+                                        <Label Text="{Binding Hint}" Style="{StaticResource Accent}" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Text="{Binding EventBudget}" Style="{StaticResource Small}" HorizontalOptions="Center" />
                     </VerticalStackLayout>
-                </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="12" IsVisible="{Binding IsResultShown}">
+                        <controls:PetView BindingContext="{Binding PetLook}" HeightRequest="150" />
+                        <Label Text="{Binding ResultText}" FontSize="24" />
+                        <Label Text="{Binding ResultChanges}" Style="{StaticResource Accent}" />
+                        <Label Text="Bu hikaye burada bitmedi. Birkaç gün sonra devam edecek..." IsVisible="{Binding IsStoryOpen}" />
+                        <Border Style="{StaticResource SoftPanel}" Padding="14,5" HorizontalOptions="Center">
+                            <Label Text="{Binding ResultTrait}" />
+                        </Border>
+                        <Button Text="Devam" Command="{Binding CloseResultCommand}" />
+                    </VerticalStackLayout>
+                </Grid>
             </Border>
         </Grid>
     </Grid>

@@ -31,6 +31,8 @@ public class SqliteValleyStore : IValleyStore
             await connection.CreateTableAsync<Neighbour>();
             await connection.CreateTableAsync<BasketItem>();
             await connection.CreateTableAsync<OwnedFurniture>();
+            await connection.CreateTableAsync<DiaryEntry>();
+            await connection.CreateTableAsync<Promise>();
             _connection = connection;
             return connection;
         }
@@ -52,7 +54,9 @@ public class SqliteValleyStore : IValleyStore
             await connection.Table<TrashPiece>().ToListAsync(),
             await connection.Table<Neighbour>().ToListAsync(),
             await connection.Table<BasketItem>().ToListAsync(),
-            await connection.Table<OwnedFurniture>().ToListAsync());
+            await connection.Table<OwnedFurniture>().ToListAsync(),
+            await connection.Table<DiaryEntry>().OrderBy(d => d.Number).ToListAsync(),
+            await connection.Table<Promise>().ToListAsync());
     }
 
     /// <summary>Writes everything in one transaction: either all of it is saved or none of it.</summary>
@@ -64,6 +68,8 @@ public class SqliteValleyStore : IValleyStore
         var neighbours = valley.Neighbours.ToList();
         var basket = valley.Basket.ToList();
         var furniture = valley.Furniture.ToList();
+        var diary = valley.Diary.ToList();
+        var promises = valley.Promises.ToList();
 
         var connection = await ConnectAsync();
         await connection.RunInTransactionAsync(db =>
@@ -75,6 +81,8 @@ public class SqliteValleyStore : IValleyStore
             db.InsertAll(neighbours, runInTransaction: false);
             db.InsertAll(basket, runInTransaction: false);
             db.InsertAll(furniture, runInTransaction: false);
+            db.InsertAll(diary, runInTransaction: false);
+            db.InsertAll(promises, runInTransaction: false);
         });
     }
 
@@ -92,5 +100,7 @@ public class SqliteValleyStore : IValleyStore
         db.DeleteAll<Neighbour>();
         db.DeleteAll<BasketItem>();
         db.DeleteAll<OwnedFurniture>();
+        db.DeleteAll<DiaryEntry>();
+        db.DeleteAll<Promise>();
     }
 }

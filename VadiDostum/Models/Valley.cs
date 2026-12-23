@@ -5,7 +5,7 @@ namespace VadiDostum.Models;
 /// <summary>
 /// The rules of the game. This class knows nothing about screens or the database,
 /// so the tests can use it directly. Every action returns the sentence the pet says.
-/// The class is in three files: this one, Valley.Cottage.cs and Valley.Neighbours.cs.
+/// The class is in four files: this one, Valley.Events.cs, Valley.Cottage.cs and Valley.Neighbours.cs.
 /// </summary>
 public partial class Valley
 {
@@ -27,9 +27,11 @@ public partial class Valley
     public List<Neighbour> Neighbours { get; }
     public List<BasketItem> Basket { get; }
     public List<OwnedFurniture> Furniture { get; }
+    public List<DiaryEntry> Diary { get; }
+    public List<Promise> Promises { get; }
 
     public Valley(Pet pet, List<Plant> plants, List<TrashPiece> trash, List<Neighbour> neighbours,
-        List<BasketItem> basket, List<OwnedFurniture> furniture, Random? random = null)
+        List<BasketItem> basket, List<OwnedFurniture> furniture, List<DiaryEntry> diary, List<Promise> promises, Random? random = null)
     {
         Pet = pet;
         Plants = plants;
@@ -37,14 +39,17 @@ public partial class Valley
         Neighbours = neighbours;
         Basket = basket;
         Furniture = furniture;
+        Diary = diary;
+        Promises = promises;
         _random = random ?? new Random();
     }
 
     /// <summary>Starts a new game on day 1 with a polluted valley.</summary>
     public static Valley CreateNew(string name, string species, Random? random = null)
     {
-        var valley = new Valley(new Pet { Name = name, Species = species }, [], [], [], [], [], random);
+        var valley = new Valley(new Pet { Name = name, Species = species }, [], [], [], [], [], [], [], random);
         valley.ScatterTrash();
+        valley.WriteDiary($"{name} vadiye geldi. Hikaye burada başlıyor.");
         return valley;
     }
 
@@ -120,7 +125,7 @@ public partial class Valley
         return Change(message, happiness: 4);
     }
 
-    // ---- Day and events ----
+    // ---- Day ----
 
     /// <summary>Goes to the next morning. The streak grows only if all three goals are done.</summary>
     public string EndDay()
@@ -129,7 +134,6 @@ public partial class Valley
         int happinessLoss = Pet.Species == Catalog.Turtle ? 8 : 14;
         int healthLoss = 6 + Trash.Count * 3;
 
-        Pet.PendingEvent = (Pet.Day - 1) % Catalog.Events.Count;
         Pet.Day++;
         Pet.Streak = success ? Pet.Streak + 1 : 0;
         Pet.WonGameToday = false;
@@ -146,27 +150,13 @@ public partial class Valley
         }
         ScatterTrash();
         AskForHelp();
+        DrawEvent();
 
         string message = success
             ? $"Günaydın! Zincir uzadı, {StreakReward} tohum kazandık."
             : "Günaydın! Dünkü hedefler yarım kaldı, zincir yeniden başlıyor.";
         return Change(message, seeds: success ? StreakReward : 0, energy: 60,
             happiness: -happinessLoss, health: -healthLoss);
-    }
-
-    public ValleyEvent? CurrentEvent => Pet.PendingEvent < 0 ? null : Catalog.Events[Pet.PendingEvent];
-
-    public bool CanChoose(EventOption option) =>
-        Pet.Seeds + option.Seeds >= 0 && Pet.Energy + option.Energy >= 0;
-
-    public string ChooseOption(EventOption option)
-    {
-        if (CurrentEvent is null) return "Bugünkü kararı verdik.";
-        if (!CanChoose(option)) return "Bunun için gücümüz yetmiyor.";
-
-        Pet.PendingEvent = -1;
-        return Change($"Karar verildi. {option.Effect}.",
-            option.Seeds, option.Energy, option.Happiness, option.Health);
     }
 
     // ---- Mini games ----
@@ -206,6 +196,8 @@ public partial class Valley
             text = level < MiniGame.MaxLevel
                 ? "Sonraki seviye açıldı, daha zor olacak."
                 : "En yüksek seviyeyi geçtin.";
+            // The first win of the day also brings an event.
+            if (!Pet.WonGameToday && CurrentEvent is null) DrawEvent();
             Pet.WonGameToday = true;
             CompleteRequests(RequestKind.Game, kind.ToString());
             SetLevel(kind, Math.Min(MiniGame.MaxLevel, level + 1));
@@ -241,11 +233,16 @@ public partial class Valley
         Pet.Experience += experience;
 
         var newcomer = WelcomeAnimals();
-        if (newcomer is not null) return $"Yeni bir komşumuz var: {newcomer.Nickname}!";
-
+        if (newcomer is not null)
+        {
+            message = $"Yeni bir komşumuz var: {newcomer.Nickname}!";
+            WriteDiary(message);
+        }
         if (Pet.Stage != stageBefore)
-            return Pet.Stage == PetStage.Baby ? "Çatırt! Yumurtadan çıktım!" : "Büyüdüm! Artık yetişkinim.";
-
+        {
+            message = Pet.Stage == PetStage.Baby ? "Çatırt! Yumurtadan çıktım!" : "Büyüdüm! Artık yetişkinim.";
+            WriteDiary(message);
+        }
         return message;
     }
 

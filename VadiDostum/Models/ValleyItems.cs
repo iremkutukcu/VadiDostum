@@ -59,3 +59,27 @@ public class OwnedFurniture
     [PrimaryKey]
     public string Code { get; set; } = "";
 }
+
+/// <summary>One line of the diary: a decision or something important that happened.</summary>
+[Table("diary")]
+public class DiaryEntry
+{
+    [PrimaryKey]
+    public int Number { get; set; }
+
+    public int Day { get; set; }
+    public string Text { get; set; } = "";
+
+    /// <summary>Which event it was, or empty for other news.</summary>
+    public string EventCode { get; set; } = "";
+}
+
+/// <summary>An event that will come later because of a decision.</summary>
+[Table("promises")]
+public class Promise
+{
+    [PrimaryKey]
+    public string EventCode { get; set; } = "";
+
+    public int Day { get; set; }
+}

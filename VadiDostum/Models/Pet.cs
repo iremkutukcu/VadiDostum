@@ -42,8 +42,27 @@ public class Pet
     public int MemoryLevel { get; set; } = 1;
     public int SortLevel { get; set; } = 1;
 
-    /// <summary>Number of the event waiting for an answer, or -1 if there is none.</summary>
-    public int PendingEvent { get; set; } = -1;
+    /// <summary>Code of the event waiting for an answer. Empty if there is none.</summary>
+    public string PendingEvent { get; set; } = "";
+
+    // Every decision adds one point to one of these.
+    public int Kindness { get; set; }
+    public int Bravery { get; set; }
+    public int Cleverness { get; set; }
+
+    /// <summary>The nature of the pet comes from the decisions of the player.</summary>
+    [Ignore]
+    public string Nature
+    {
+        get
+        {
+            int most = Math.Max(Kindness, Math.Max(Bravery, Cleverness));
+            if (most == 0) return "Huyu henüz belli değil";
+            if (most == Kindness) return "Şefkatli: vadinin yumuşak kalbi";
+            if (most == Bravery) return "Cesur: şansı daha çok yaver gider";
+            return "Akıllı: her tohumun hesabını bilir";
+        }
+    }
 
     [Ignore]
     public PetStage Stage =>

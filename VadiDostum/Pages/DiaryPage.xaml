@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VadiDostum.Pages.DiaryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:models="clr-namespace:VadiDostum.Models"
+    x:DataType="vm:DiaryViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10" Padding="14,16" MaximumWidthRequest="480">
+        <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Entries}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:DiaryEntry">
+                    <Grid Padding="0,0,0,8">
+                        <Border Style="{StaticResource Panel}" Padding="14,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Day, StringFormat='{0}. gün'}" Style="{StaticResource Accent}" />
+                                <Label Text="{Binding Text}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Geri dön" Style="{StaticResource PlainButton}" Command="{Binding CloseCommand}" />
+    </Grid>
+</ContentPage>
