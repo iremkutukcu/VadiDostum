@@ -39,9 +39,9 @@ public static class Catalog
 
     public static readonly List<PlantType> Plants =
     [
-        new("papatya", "Papatya", Price: 4, HealthBonus: 5, Size: 60, "Papatya"),
-        new("cali", "Çalı", Price: 7, HealthBonus: 8, Size: 78, "Böğürtlen"),
-        new("agac", "Ağaç", Price: 11, HealthBonus: 12, Size: 112, "Ihlamur")
+        new("papatya", "Papatya", Price: 4, HealthBonus: 5, Size: 72, "Papatya"),
+        new("cali", "Çalı", Price: 7, HealthBonus: 8, Size: 84, "Böğürtlen"),
+        new("agac", "Ağaç", Price: 11, HealthBonus: 12, Size: 120, "Ihlamur")
     ];
 
     public static readonly List<TrashType> Trash =
@@ -110,12 +110,13 @@ public static class Catalog
 
     public static readonly List<FurnitureType> Furniture =
     [
-        new("cicek", "Saksı", Price: 6),
-        new("hali", "Halı", Price: 8),
-        new("lamba", "Lamba", Price: 10),
+        // From the back of the room to the front.
         new("tablo", "Tablo", Price: 12),
+        new("kitaplik", "Kitaplık", Price: 18),
+        new("lamba", "Lamba", Price: 10),
         new("koltuk", "Koltuk", Price: 15),
-        new("kitaplik", "Kitaplık", Price: 18)
+        new("hali", "Halı", Price: 8),
+        new("cicek", "Saksı", Price: 6)
     ];
 
     // A saved neighbour keeps the number of its request, so add new requests to the end.

@@ -90,6 +90,9 @@ public partial class ValleyViewModel : ObservableObject
     private Task HugAsync() => DoAsync(valley => valley.Hug());
 
     [RelayCommand]
+    private Task OpenCottageAsync() => Shell.Current.GoToAsync(Routes.Cottage);
+
+    [RelayCommand]
     private Task FeedAsync() => DoAsync(valley => valley.Feed());
 
     [RelayCommand]

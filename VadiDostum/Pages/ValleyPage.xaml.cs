@@ -37,6 +37,9 @@ public partial class ValleyPage : ContentPage
         base.OnDisappearing();
     }
 
+    private void OnSceneAreaSizeChanged(object? sender, EventArgs e) =>
+        SceneLayout.Fit(Scene, SceneFrame, SceneLayout.ValleyBounds, SceneArea.Width, SceneArea.Height);
+
     /// <summary>The pet jumps every time it says something new.</summary>
     private async void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {

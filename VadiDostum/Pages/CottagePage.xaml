@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VadiDostum.Pages.CottagePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:models="clr-namespace:VadiDostum.Models"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    x:DataType="vm:CottageViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto,276">
+
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="12,8">
+            <Label Text="Kulübe" Style="{StaticResource PageTitle}" />
+            <Border Grid.Column="1" Style="{StaticResource Chip}">
+                <HorizontalStackLayout Spacing="4">
+                    <Image Source="seed.png" HeightRequest="24" WidthRequest="24" />
+                    <Label Text="{Binding Seeds}" Style="{StaticResource Title}" FontSize="22" />
+                </HorizontalStackLayout>
+            </Border>
+            <Button Grid.Column="2" Text="Vadiye dön" Style="{StaticResource PlainButton}" Command="{Binding CloseCommand}" />
+        </Grid>
+
+        <!-- The room. Like the valley, it has a fixed size and is scaled to the window. -->
+        <Grid x:Name="RoomArea" Grid.Row="1" SizeChanged="OnRoomAreaSizeChanged">
+            <Border x:Name="RoomFrame" Style="{StaticResource Panel}" Padding="0" HorizontalOptions="Center" VerticalOptions="Center">
+                <AbsoluteLayout>
+                    <Grid x:Name="Room" AnchorX="0" AnchorY="0"
+                          AbsoluteLayout.LayoutBounds="{x:Static vm:SceneLayout.RoomBounds}">
+                        <Image Source="room.png" Aspect="Fill" />
+                        <AbsoluteLayout BindableLayout.ItemsSource="{Binding RoomItems}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RoomItem">
+                                    <Image Source="{Binding Image}" Aspect="Fill" AbsoluteLayout.LayoutBounds="{Binding Bounds}"
+                                           SemanticProperties.Description="{Binding Name}" />
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </AbsoluteLayout>
+                        <AbsoluteLayout>
+                            <controls:PetView BindingContext="{Binding PetLook}"
+                                              AbsoluteLayout.LayoutBounds="150,164,150,150" />
+                        </AbsoluteLayout>
+                    </Grid>
+                </AbsoluteLayout>
+            </Border>
+            <VerticalStackLayout VerticalOptions="Start" Padding="22,10" Spacing="6" InputTransparent="True">
+                <Border Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="12,6">
+                    <Label Text="{Binding Message}" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Style="{StaticResource Panel}" HorizontalOptions="Center">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding ErrorMessage}" Value="">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Padding="10,8,10,6">
+            <Button Text="Çay demle" Command="{Binding ShowTeaCommand}" />
+            <Button Grid.Column="1" Text="Mobilya al" Command="{Binding ShowShopCommand}" />
+        </Grid>
+
+        <!-- Tea: recipes, ingredients and the teapot -->
+        <Grid Grid.Row="3" RowDefinitions="*,Auto,Auto" RowSpacing="6" Padding="10,0,10,10">
+            <Grid.Triggers>
+                <DataTrigger TargetType="Grid" Binding="{Binding IsShopOpen}" Value="True">
+                    <Setter Property="IsVisible" Value="False" />
+                </DataTrigger>
+            </Grid.Triggers>
+
+            <Grid RowDefinitions="*,*" ColumnDefinitions="*,*" RowSpacing="6" ColumnSpacing="6"
+                  BindableLayout.ItemsSource="{Binding Recipes}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RecipeCard">
+                        <Border Style="{StaticResource GoalChip}" Padding="8,2"
+                                Grid.Row="{Binding Row}" Grid.Column="{Binding Column}">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Name}" />
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="1" BindableLayout.ItemsSource="{Binding Images}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <Image Source="{Binding .}" HeightRequest="22" WidthRequest="22" />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                                <Label Text="{Binding Effect}" Style="{StaticResource Small}" FontSize="16" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8" BindableLayout.ItemsSource="{Binding Ingredients}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:IngredientCard">
+                        <Border Style="{StaticResource Panel}" Padding="6,4" Grid.Column="{Binding Column}"
+                                SemanticProperties.Description="{Binding Plant.Ingredient}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AddToPotCommand, Source={RelativeSource AncestorType={x:Type vm:CottageViewModel}}, x:DataType=vm:CottageViewModel}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                                <Image Source="{Binding Plant.IngredientImage}" HeightRequest="38" WidthRequest="38" />
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="{Binding Plant.Ingredient}" Style="{StaticResource Small}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Left, StringFormat='{0} tane'}" Style="{StaticResource Small}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </Grid>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Border Style="{StaticResource SoftPanel}" StrokeThickness="0" Padding="8,2">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                        <Image Source="teapot.png" HeightRequest="48" WidthRequest="58" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="{Binding TeaText}" Style="{StaticResource Small}" />
+                            <HorizontalStackLayout Spacing="2" HeightRequest="28" BindableLayout.ItemsSource="{Binding Pot}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:PlantType">
+                                        <Image Source="{Binding IngredientImage}" HeightRequest="28" WidthRequest="28" />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+                <Button Grid.Column="1" Text="Boşalt" Style="{StaticResource PlainButton}" VerticalOptions="Center"
+                        Command="{Binding EmptyPotCommand}" />
+                <Border Grid.Column="2" Style="{StaticResource ButtonBase3D}" VerticalOptions="Center">
+                    <Button Text="Demle" Style="{StaticResource ActionButton}" Padding="16,0"
+                            BackgroundColor="{StaticResource FeedButton}" Command="{Binding BrewCommand}" />
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Furniture shop -->
+        <Grid Grid.Row="3" RowDefinitions="*,*" ColumnDefinitions="*,*,*" RowSpacing="6" ColumnSpacing="6"
+              Padding="10,0,10,10" IsVisible="{Binding IsShopOpen}" BindableLayout.ItemsSource="{Binding Offers}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="vm:FurnitureOffer">
+                    <Border Style="{StaticResource Panel}" Padding="5"
+                            Grid.Row="{Binding Row}" Grid.Column="{Binding Column}">
+                        <Grid RowDefinitions="*,Auto" ColumnDefinitions="*,*" RowSpacing="3">
+                            <Image Source="{Binding Type.Image}" Aspect="AspectFit" />
+                            <Label Grid.Column="1" Text="{Binding Type.Name}" Style="{StaticResource Small}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                            <Button Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding PriceText}" IsEnabled="{Binding CanBuy}"
+                                    MinimumHeightRequest="40" Padding="4,2"
+                                    Command="{Binding BuyCommand, Source={RelativeSource AncestorType={x:Type vm:CottageViewModel}}, x:DataType=vm:CottageViewModel}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </Grid>
+    </Grid>
+</ContentPage>

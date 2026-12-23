@@ -9,12 +9,12 @@
     IsVisible="{Binding IsOver}">
 
     <!-- Covers the board when the game is over. -->
-    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource DeepShadeLight}, Dark={StaticResource DeepShadeDark}}" Padding="24">
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="24">
         <Border Style="{StaticResource Panel}" Padding="22" VerticalOptions="Center" MaximumWidthRequest="360">
             <VerticalStackLayout Spacing="10">
                 <controls:PetView BindingContext="{Binding PetLook}" HeightRequest="170" />
-                <Label Text="{Binding ResultTitle}" Style="{StaticResource Title}" FontSize="30" HorizontalTextAlignment="Center" />
-                <Label Text="{Binding ResultText}" FontSize="17" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding ResultTitle}" Style="{StaticResource Title}" FontSize="38" HorizontalTextAlignment="Center" />
+                <Label Text="{Binding ResultText}" FontSize="22" HorizontalTextAlignment="Center" />
                 <Button Text="Oyunlara dön" Command="{Binding CloseCommand}" />
             </VerticalStackLayout>
         </Border>

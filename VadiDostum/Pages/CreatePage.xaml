@@ -8,7 +8,6 @@
     Shell.NavBarIsVisible="False">
 
     <Grid>
-        <Image Source="valley_clean.png" Aspect="AspectFill" />
 
         <!-- While the saved game is loading, or if it cannot be opened -->
         <VerticalStackLayout VerticalOptions="Center" Padding="30" Spacing="16">
@@ -25,13 +24,13 @@
             <VerticalStackLayout Padding="18,24" Spacing="14" MaximumWidthRequest="480">
 
                 <Border Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="22,6">
-                    <Label Text="Yumurtanı seç" Style="{StaticResource Title}" FontSize="30" />
+                    <Label Text="Yumurtanı seç" Style="{StaticResource Title}" FontSize="38" />
                 </Border>
 
                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" BindableLayout.ItemsSource="{Binding Eggs}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:EggChoice">
-                            <Border Style="{StaticResource Panel}" Padding="4,8" StrokeThickness="5"
+                            <Border Style="{StaticResource Panel}" Padding="4,8" StrokeThickness="4"
                                     Grid.Column="{Binding Column}"
                                     SemanticProperties.Description="{Binding Species.Name}">
                                 <Border.Triggers>
@@ -46,7 +45,7 @@
                                 </Border.GestureRecognizers>
                                 <VerticalStackLayout>
                                     <Image Source="{Binding EggImage}" HeightRequest="84" />
-                                    <Label Text="{Binding Species.Name}" Style="{StaticResource Title}" FontSize="19" HorizontalOptions="Center" />
+                                    <Label Text="{Binding Species.Name}" Style="{StaticResource Title}" FontSize="24" HorizontalOptions="Center" />
                                 </VerticalStackLayout>
                             </Border>
                         </DataTemplate>
@@ -55,9 +54,13 @@
 
                 <Border Style="{StaticResource Panel}" Padding="18">
                     <VerticalStackLayout Spacing="6">
-                        <Image Source="{Binding SelectedEgg.BabyImage}" HeightRequest="140" />
-                        <Label Text="{Binding SelectedEgg.Species.Name}" Style="{StaticResource Title}" FontSize="28" HorizontalOptions="Center" />
-                        <Label Text="{Binding SelectedEgg.Species.Personality}" FontSize="16" HorizontalTextAlignment="Center" />
+                        <Grid HeightRequest="248" WidthRequest="220" HorizontalOptions="Center">
+                            <Image Source="device.png" Aspect="AspectFit" />
+                            <Image Source="{Binding SelectedEgg.BabyImage}" Aspect="AspectFit"
+                                   WidthRequest="112" HeightRequest="112" Margin="0,8,0,0" />
+                        </Grid>
+                        <Label Text="{Binding SelectedEgg.Species.Name}" Style="{StaticResource Title}" FontSize="36" HorizontalOptions="Center" />
+                        <Label Text="{Binding SelectedEgg.Species.Personality}" FontSize="20" HorizontalTextAlignment="Center" />
                         <Border Style="{StaticResource SoftPanel}" HorizontalOptions="Center" Padding="14,5">
                             <Label Text="{Binding SelectedEgg.Species.Power}" />
                         </Border>
@@ -67,7 +70,7 @@
                 <Border Style="{StaticResource Panel}" Padding="16">
                     <VerticalStackLayout Spacing="10">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                            <Label Text="Adı" FontSize="17" VerticalOptions="Center" />
+                            <Label Text="Adı" FontSize="22" VerticalOptions="Center" />
                             <Entry Grid.Column="1" Text="{Binding Name}" Placeholder="Bir isim yaz" MaxLength="12"
                                    ReturnCommand="{Binding StartCommand}" />
                         </Grid>

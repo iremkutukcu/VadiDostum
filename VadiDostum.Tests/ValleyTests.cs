@@ -269,7 +269,7 @@ public class ValleyTests
             foreach (var picture in new[] { pet.Look.Image, pet.Look.AccessoryImage })
             {
                 if (picture is null) continue;
-                Assert.True(File.Exists(Path.Combine(images, Path.ChangeExtension(picture, ".svg"))), picture);
+                Assert.True(File.Exists(Path.Combine(images, picture)), picture);
             }
         }
     }

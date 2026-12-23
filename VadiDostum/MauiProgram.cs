@@ -14,8 +14,7 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont("Baloo2-Bold.ttf", "TitleFont");
-                fonts.AddFont("Nunito-Bold.ttf", "BodyFont");
+                fonts.AddFont("VT323-Regular.ttf", "PixelFont");
             });
 
         // One database and one open game for the whole app.
@@ -28,6 +27,7 @@ public static class MauiProgram
         builder.Services.AddTransient<GamesViewModel>();
         builder.Services.AddTransient<AlbumViewModel>();
         builder.Services.AddTransient<CharacterViewModel>();
+        builder.Services.AddTransient<CottageViewModel>();
         builder.Services.AddTransient<RiverViewModel>();
         builder.Services.AddTransient<MemoryViewModel>();
         builder.Services.AddTransient<SortViewModel>();
@@ -38,6 +38,7 @@ public static class MauiProgram
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<AlbumPage>();
         builder.Services.AddTransient<CharacterPage>();
+        builder.Services.AddTransient<CottagePage>();
         builder.Services.AddTransient<RiverPage>();
         builder.Services.AddTransient<MemoryPage>();
         builder.Services.AddTransient<SortPage>();

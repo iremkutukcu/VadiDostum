@@ -11,10 +11,7 @@
     Shell.TabBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*,Auto">
-        <Image Grid.RowSpan="3" Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Grid.RowSpan="3" Color="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" />
-
-        <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" FontSize="25" Margin="14,16,14,10" />
+        <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" FontSize="32" Margin="14,16,14,10" />
 
         <CollectionView Grid.Row="1" ItemsSource="{Binding Animals}" SelectionMode="None" Margin="14,0,14,10">
             <CollectionView.ItemsLayout>
@@ -25,7 +22,7 @@
             </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:AlbumEntry">
-                    <Border Style="{StaticResource Panel}" Padding="10,8" HeightRequest="228">
+                    <Border Style="{StaticResource Panel}" Padding="10,8" HeightRequest="290">
                         <VerticalStackLayout Spacing="2">
                             <Image Source="{Binding Image}" HeightRequest="96" Opacity="0.2">
                                 <Image.Triggers>
@@ -34,8 +31,16 @@
                                     </DataTrigger>
                                 </Image.Triggers>
                             </Image>
-                            <Label Text="{Binding Title}" Style="{StaticResource Title}" FontSize="19" HorizontalTextAlignment="Center" />
-                            <Label Text="{Binding Text}" FontSize="14" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Title}" Style="{StaticResource Title}" FontSize="26" HorizontalTextAlignment="Center" />
+                            <HorizontalStackLayout Spacing="2" HorizontalOptions="Center" BindableLayout.ItemsSource="{Binding Hearts}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Image Source="{Binding .}" HeightRequest="20" WidthRequest="22" />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Personality}" Style="{StaticResource Accent}" HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding Text}" Style="{StaticResource Small}" HorizontalTextAlignment="Center" />
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

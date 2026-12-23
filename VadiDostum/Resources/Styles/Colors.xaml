@@ -7,54 +7,60 @@
     <!-- Every colour of the app is named here. Pages never use a hex code. -->
 
     <!-- Text and panels, light and dark -->
-    <Color x:Key="TextLight">#4A3A3F</Color>
-    <Color x:Key="TextDark">#FBF1E8</Color>
-    <Color x:Key="PanelLight">#FFFAF3</Color>
-    <Color x:Key="PanelDark">#3A3244</Color>
-    <Color x:Key="EdgeLight">#EBD8CC</Color>
-    <Color x:Key="EdgeDark">#574B63</Color>
-    <Color x:Key="SoftLight">#FBECE8</Color>
-    <Color x:Key="SoftDark">#4B4157</Color>
-    <Color x:Key="ChipLight">#FBEBC0</Color>
-    <Color x:Key="ChipDark">#5E4F3A</Color>
-    <Color x:Key="DoneLight">#DCEBCB</Color>
-    <Color x:Key="DoneDark">#4A5F47</Color>
-    <Color x:Key="TrackLight">#EDE0DA</Color>
-    <Color x:Key="TrackDark">#241F2C</Color>
-    <Color x:Key="AccentTextLight">#4B6741</Color>
-    <Color x:Key="AccentTextDark">#C9E2B5</Color>
-    <Color x:Key="ErrorLight">#A2394A</Color>
-    <Color x:Key="ErrorDark">#FFBDB8</Color>
-
-    <!-- A veil over the valley picture, so that text is easy to read -->
-    <Color x:Key="ShadeLight">#B3FFF6EA</Color>
-    <Color x:Key="ShadeDark">#C72A2433</Color>
-    <Color x:Key="DeepShadeLight">#CCFBE6E4</Color>
-    <Color x:Key="DeepShadeDark">#D91F1A28</Color>
+    <Color x:Key="PageLight">#FFF3DC</Color>
+    <Color x:Key="PageDark">#27224A</Color>
+    <Color x:Key="TextLight">#3B3470</Color>
+    <Color x:Key="TextDark">#FFF3EC</Color>
+    <Color x:Key="PanelLight">#FFFBF6</Color>
+    <Color x:Key="PanelDark">#3B3566</Color>
+    <Color x:Key="EdgeLight">#3B3470</Color>
+    <Color x:Key="EdgeDark">#B39CE2</Color>
+    <Color x:Key="SoftLight">#EFE6FC</Color>
+    <Color x:Key="SoftDark">#4C4582</Color>
+    <Color x:Key="ChipLight">#FCE6A4</Color>
+    <Color x:Key="ChipDark">#6B5230</Color>
+    <Color x:Key="DoneLight">#CDEBD3</Color>
+    <Color x:Key="DoneDark">#3A6655</Color>
+    <Color x:Key="TrackLight">#F0E3EE</Color>
+    <Color x:Key="TrackDark">#1B1736</Color>
+    <Color x:Key="AccentTextLight">#6B3FA0</Color>
+    <Color x:Key="AccentTextDark">#DCCBFA</Color>
+    <Color x:Key="ErrorLight">#A32A55</Color>
+    <Color x:Key="ErrorDark">#FFB3C7</Color>
+    <Color x:Key="ShadeLight">#CCFFF3DC</Color>
+    <Color x:Key="ShadeDark">#D927224A</Color>
 
     <!-- The same in both themes -->
-    <Color x:Key="Ink">#4A3A3F</Color>
-    <Color x:Key="CardFace">#FFFAF3</Color>
-    <Color x:Key="Leaf">#C3DBB1</Color>
-    <Color x:Key="Sun">#F9DFA0</Color>
-    <Color x:Key="Blossom">#E58FA0</Color>
-    <Color x:Key="Match">#9CC48A</Color>
-    <Color x:Key="DisabledFill">#E3DAD5</Color>
-    <Color x:Key="DisabledText">#65565A</Color>
+    <Color x:Key="Ink">#3B3470</Color>
+    <Color x:Key="CardFace">#FFFBF6</Color>
+    <Color x:Key="Lilac">#CDB8F0</Color>
+    <Color x:Key="Blossom">#E0668C</Color>
+    <Color x:Key="Match">#5DB88F</Color>
+    <Color x:Key="DisabledFill">#DDD6E6</Color>
+    <Color x:Key="DisabledText">#5C5480</Color>
+
+    <!-- The three action buttons are stronger than everything around them -->
+    <Color x:Key="FeedButton">#FFBE3D</Color>
+    <Color x:Key="PlantButton">#5BD09A</Color>
+    <Color x:Key="EndDayButton">#FF93B8</Color>
+
+    <!-- Tabs of the bottom bar -->
+    <Color x:Key="ValleyTab">#BFE6CF</Color>
+    <Color x:Key="GamesTab">#F9BFD0</Color>
+    <Color x:Key="AlbumTab">#BCDCF8</Color>
+    <Color x:Key="CharacterTab">#CDB8F0</Color>
 
     <!-- Bars -->
-    <Color x:Key="HappinessBar">#EE9CA7</Color>
-    <Color x:Key="EnergyBar">#F0C465</Color>
-    <Color x:Key="HealthBar">#9CC48A</Color>
-    <Color x:Key="GrowthBar">#9DB5E5</Color>
+    <Color x:Key="HappinessBar">#EE8FAE</Color>
+    <Color x:Key="EnergyBar">#F3C46C</Color>
+    <Color x:Key="HealthBar">#7DBB9C</Color>
+    <Color x:Key="GrowthBar">#B39CE2</Color>
 
     <!-- Game boards -->
-    <Color x:Key="WaterTop">#CFE8EE</Color>
-    <Color x:Key="WaterBottom">#A9D2E2</Color>
-    <Color x:Key="GameTint">#F1E8F6</Color>
-    <Color x:Key="PaperBin">#B5CDEE</Color>
-    <Color x:Key="PlasticBin">#F9DFA0</Color>
-    <Color x:Key="GlassBin">#C3DBB1</Color>
-    <Color x:Key="OrganicBin">#EBC8AA</Color>
+    <Color x:Key="Water">#BCDCF8</Color>
+    <Color x:Key="PaperBin">#94BFF0</Color>
+    <Color x:Key="PlasticBin">#FCD978</Color>
+    <Color x:Key="GlassBin">#98D0B4</Color>
+    <Color x:Key="OrganicBin">#E9BFA0</Color>
 
 </ResourceDictionary>

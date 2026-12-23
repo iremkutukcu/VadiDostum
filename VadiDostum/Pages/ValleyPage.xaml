@@ -10,142 +10,107 @@
     Shell.NavBarIsVisible="False"
     Shell.TabBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto,*,Auto,Auto">
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
 
-        <!-- The valley: background, animals, plants and trash -->
-        <Image Grid.RowSpan="4" Source="{Binding Background}" Aspect="Fill" />
-
-        <AbsoluteLayout Grid.RowSpan="4" BindableLayout.ItemsSource="{Binding SceneItems}">
-            <BindableLayout.ItemTemplate>
-                <DataTemplate x:DataType="vm:SceneItem">
-                    <Image Source="{Binding Image}"
-                           AbsoluteLayout.LayoutBounds="{Binding Bounds}"
-                           AbsoluteLayout.LayoutFlags="PositionProportional"
-                           SemanticProperties.Description="{Binding Description}">
-                        <Image.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding TapItemCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}"
-                                CommandParameter="{Binding .}" />
-                        </Image.GestureRecognizers>
-                    </Image>
-                </DataTemplate>
-            </BindableLayout.ItemTemplate>
-        </AbsoluteLayout>
-
-        <!-- The pet has its own layer, so the page can animate it -->
-        <AbsoluteLayout Grid.RowSpan="4" InputTransparent="True" CascadeInputTransparent="False">
-            <controls:PetView x:Name="PetPicture"
-                   AbsoluteLayout.LayoutBounds="0.95,0.78,184,184"
-                   AbsoluteLayout.LayoutFlags="PositionProportional"
-                   BindingContext="{Binding PetLook}"
-                   SemanticProperties.Description="Karakterin, sevmek için dokun">
-                <controls:PetView.GestureRecognizers>
-                    <TapGestureRecognizer
-                        Command="{Binding HugCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}" />
-                </controls:PetView.GestureRecognizers>
-            </controls:PetView>
-        </AbsoluteLayout>
-
-        <!-- Values, goals and what the pet says -->
-        <VerticalStackLayout Grid.Row="0" Padding="10,10,10,0" Spacing="7">
-            <Border Style="{StaticResource Panel}">
-                <VerticalStackLayout Spacing="6">
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="7">
-                        <VerticalStackLayout VerticalOptions="Center">
-                            <Label Text="{Binding PetName}" Style="{StaticResource Title}" FontSize="21" LineBreakMode="TailTruncation" />
-                            <Label Text="{Binding StageAndDay}" Style="{StaticResource Small}" />
-                        </VerticalStackLayout>
-                        <Border Grid.Column="1" Style="{StaticResource Chip}">
-                            <Label Text="{Binding Streak, StringFormat='Zincir {0}'}" Style="{StaticResource Title}" FontSize="16" />
-                        </Border>
-                        <Border Grid.Column="2" Style="{StaticResource Chip}">
-                            <HorizontalStackLayout Spacing="3">
-                                <Image Source="seed.png" HeightRequest="22" WidthRequest="22" />
-                                <Label Text="{Binding Seeds}" Style="{StaticResource Title}" FontSize="16"
-                                       SemanticProperties.Description="{Binding Seeds, StringFormat='{0} tohum'}" />
-                            </HorizontalStackLayout>
-                        </Border>
-                    </Grid>
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="5">
-                        <controls:StatBar BindingContext="{Binding Happiness}" BarColor="{StaticResource HappinessBar}" />
-                        <controls:StatBar Grid.Column="1" BindingContext="{Binding Energy}" BarColor="{StaticResource EnergyBar}" />
-                        <controls:StatBar Grid.Row="1" BindingContext="{Binding ValleyHealth}" BarColor="{StaticResource HealthBar}" />
-                        <controls:StatBar Grid.Row="1" Grid.Column="1" BindingContext="{Binding Growth}" BarColor="{StaticResource GrowthBar}" />
-                    </Grid>
+        <!-- Name, day, streak, seeds and the four bars -->
+        <VerticalStackLayout Grid.Row="0" Padding="12,8,12,8" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="7">
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="{Binding PetName}" Style="{StaticResource Title}" LineBreakMode="TailTruncation" />
+                    <Label Text="{Binding StageAndDay}" Style="{StaticResource Small}" />
                 </VerticalStackLayout>
-            </Border>
-
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="7">
-                <Border Grid.Column="0" Style="{StaticResource Panel}" StrokeShape="RoundRectangle 13" Padding="4,5">
-                    <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding IsTrashGoalDone}" Value="True">
-                            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DoneLight}, Dark={StaticResource DoneDark}}" />
-                        </DataTrigger>
-                    </Border.Triggers>
-                    <VerticalStackLayout>
-                        <Label Text="Çöpleri topla" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                        <Label Text="{Binding TrashGoalText}" Style="{StaticResource Small}" HorizontalOptions="Center">
-                            <Label.Triggers>
-                                <DataTrigger TargetType="Label" Binding="{Binding IsTrashGoalDone}" Value="True">
-                                    <Setter Property="Text" Value="Tamam" />
-                                </DataTrigger>
-                            </Label.Triggers>
-                        </Label>
-                    </VerticalStackLayout>
+                <Border Grid.Column="1" Style="{StaticResource Chip}">
+                    <Label Text="{Binding Streak, StringFormat='Zincir {0}'}" Style="{StaticResource Title}" FontSize="22" />
                 </Border>
-                <Border Grid.Column="1" Style="{StaticResource Panel}" StrokeShape="RoundRectangle 13" Padding="4,5">
-                    <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding IsGameGoalDone}" Value="True">
-                            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DoneLight}, Dark={StaticResource DoneDark}}" />
-                        </DataTrigger>
-                    </Border.Triggers>
-                    <VerticalStackLayout>
-                        <Label Text="Oyun kazan" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                        <Label Text="0 / 1" Style="{StaticResource Small}" HorizontalOptions="Center">
-                            <Label.Triggers>
-                                <DataTrigger TargetType="Label" Binding="{Binding IsGameGoalDone}" Value="True">
-                                    <Setter Property="Text" Value="Tamam" />
-                                </DataTrigger>
-                            </Label.Triggers>
-                        </Label>
-                    </VerticalStackLayout>
-                </Border>
-                <Border Grid.Column="2" Style="{StaticResource Panel}" StrokeShape="RoundRectangle 13" Padding="4,5">
-                    <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding IsPlantGoalDone}" Value="True">
-                            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DoneLight}, Dark={StaticResource DoneDark}}" />
-                        </DataTrigger>
-                    </Border.Triggers>
-                    <VerticalStackLayout>
-                        <Label Text="Dik ya da sula" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                        <Label Text="0 / 1" Style="{StaticResource Small}" HorizontalOptions="Center">
-                            <Label.Triggers>
-                                <DataTrigger TargetType="Label" Binding="{Binding IsPlantGoalDone}" Value="True">
-                                    <Setter Property="Text" Value="Tamam" />
-                                </DataTrigger>
-                            </Label.Triggers>
-                        </Label>
-                    </VerticalStackLayout>
+                <Border Grid.Column="2" Style="{StaticResource Chip}">
+                    <HorizontalStackLayout Spacing="4">
+                        <Image Source="seed.png" HeightRequest="24" WidthRequest="24" />
+                        <Label Text="{Binding Seeds}" Style="{StaticResource Title}" FontSize="22"
+                               SemanticProperties.Description="{Binding Seeds, StringFormat='{0} tohum'}" />
+                    </HorizontalStackLayout>
                 </Border>
             </Grid>
-
-            <Border Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="16,8">
-                <Label Text="{Binding Message}" FontSize="16" HorizontalTextAlignment="Center" />
-            </Border>
-
-            <Border Style="{StaticResource Panel}" HorizontalOptions="Center">
-                <Border.Triggers>
-                    <DataTrigger TargetType="Border" Binding="{Binding ErrorMessage}" Value="">
-                        <Setter Property="IsVisible" Value="False" />
-                    </DataTrigger>
-                </Border.Triggers>
-                <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
-            </Border>
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+                <controls:StatBar BindingContext="{Binding Happiness}" BarColor="{StaticResource HappinessBar}" />
+                <controls:StatBar Grid.Column="1" BindingContext="{Binding Energy}" BarColor="{StaticResource EnergyBar}" />
+                <controls:StatBar Grid.Row="1" BindingContext="{Binding ValleyHealth}" BarColor="{StaticResource HealthBar}" />
+                <controls:StatBar Grid.Row="1" Grid.Column="1" BindingContext="{Binding Growth}" BarColor="{StaticResource GrowthBar}" />
+            </Grid>
         </VerticalStackLayout>
+
+        <!-- The valley. The scene always has the same size inside; the page scales it to fit the window. -->
+        <Grid x:Name="SceneArea" Grid.Row="1" SizeChanged="OnSceneAreaSizeChanged">
+            <Border x:Name="SceneFrame" Style="{StaticResource Panel}" Padding="0" HorizontalOptions="Center" VerticalOptions="Center">
+                <AbsoluteLayout>
+                    <Grid x:Name="Scene" AnchorX="0" AnchorY="0"
+                          AbsoluteLayout.LayoutBounds="{x:Static vm:SceneLayout.ValleyBounds}">
+                        <Image Source="{Binding Background}" Aspect="Fill" />
+
+                        <!-- The house in the picture is the door to the cottage page -->
+                        <AbsoluteLayout>
+                            <Grid AbsoluteLayout.LayoutBounds="30,126,156,146" BackgroundColor="Transparent"
+                                  SemanticProperties.Description="Kulübeye gir">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenCottageCommand}" />
+                                </Grid.GestureRecognizers>
+                                <Border Style="{StaticResource Chip}" Padding="8,0" HorizontalOptions="Center" VerticalOptions="End">
+                                    <Label Text="Kulübe" Style="{StaticResource Small}" />
+                                </Border>
+                            </Grid>
+                        </AbsoluteLayout>
+
+                        <AbsoluteLayout InputTransparent="True" CascadeInputTransparent="False"
+                                        BindableLayout.ItemsSource="{Binding SceneItems}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SceneItem">
+                                    <Image Source="{Binding Image}"
+                                           AbsoluteLayout.LayoutBounds="{Binding Bounds}"
+                                           SemanticProperties.Description="{Binding Description}">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding TapItemCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}"
+                                                CommandParameter="{Binding .}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </AbsoluteLayout>
+
+                        <!-- The pet has its own layer, so the page can animate it -->
+                        <AbsoluteLayout InputTransparent="True" CascadeInputTransparent="False">
+                            <controls:PetView x:Name="PetPicture"
+                                   AbsoluteLayout.LayoutBounds="186,346,186,186"
+                                   BindingContext="{Binding PetLook}"
+                                   SemanticProperties.Description="Karakterin, sevmek için dokun">
+                                <controls:PetView.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding HugCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}" />
+                                </controls:PetView.GestureRecognizers>
+                            </controls:PetView>
+                        </AbsoluteLayout>
+                    </Grid>
+                </AbsoluteLayout>
+            </Border>
+
+            <!-- What the pet or a neighbour says -->
+            <VerticalStackLayout VerticalOptions="Start" Padding="22,10" Spacing="6" InputTransparent="True">
+                <Border Style="{StaticResource Panel}" HorizontalOptions="Center" Padding="12,6">
+                    <Label Text="{Binding Message}" HorizontalTextAlignment="Center" />
+                </Border>
+                <Border Style="{StaticResource Panel}" HorizontalOptions="Center">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding ErrorMessage}" Value="">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
 
         <!-- Plant menu -->
         <Border Grid.Row="1" Style="{StaticResource Panel}" IsVisible="{Binding IsPlantMenuOpen}"
-                VerticalOptions="End" Margin="10,0,10,8" Padding="8">
+                VerticalOptions="End" Margin="10,0,10,12" Padding="8">
             <HorizontalStackLayout Spacing="8" HorizontalOptions="Center" BindableLayout.ItemsSource="{Binding PlantOffers}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:PlantOffer">
@@ -157,8 +122,8 @@
                                     CommandParameter="{Binding .}" />
                             </Border.GestureRecognizers>
                             <VerticalStackLayout>
-                                <Image Source="{Binding Plant.Image}" HeightRequest="58" />
-                                <Label Text="{Binding Plant.Name}" Style="{StaticResource Title}" FontSize="17" HorizontalOptions="Center" />
+                                <Image Source="{Binding Plant.Image}" HeightRequest="64" />
+                                <Label Text="{Binding Plant.Name}" Style="{StaticResource Title}" FontSize="22" HorizontalOptions="Center" />
                                 <Label Text="{Binding PriceText}" Style="{StaticResource Accent}" HorizontalOptions="Center" />
                             </VerticalStackLayout>
                         </Border>
@@ -167,21 +132,94 @@
             </HorizontalStackLayout>
         </Border>
 
-        <!-- Actions -->
-        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="8" Padding="10,0,10,10">
-            <Button Text="Besle (2)" Style="{StaticResource SunButton}" Command="{Binding FeedCommand}" />
-            <Button Grid.Column="1" Text="Bitki dik" Command="{Binding TogglePlantMenuCommand}" />
-            <Button Grid.Column="2" Text="Günü bitir" Style="{StaticResource PlainButton}" Command="{Binding EndDayCommand}" />
+        <!-- Goals of the day. They are flat, so they do not look like buttons. -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="6" Padding="8,6,8,8">
+            <Border Grid.Column="0" Style="{StaticResource GoalChip}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsTrashGoalDone}" Value="True">
+                        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DoneLight}, Dark={StaticResource DoneDark}}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <VerticalStackLayout>
+                    <Label Text="Çöpleri topla" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                    <Label Text="{Binding TrashGoalText}" Style="{StaticResource Small}" HorizontalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsTrashGoalDone}" Value="True">
+                                <Setter Property="Text" Value="Tamam" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource GoalChip}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsGameGoalDone}" Value="True">
+                        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DoneLight}, Dark={StaticResource DoneDark}}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <VerticalStackLayout>
+                    <Label Text="Oyun kazan" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                    <Label Text="0 / 1" Style="{StaticResource Small}" HorizontalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsGameGoalDone}" Value="True">
+                                <Setter Property="Text" Value="Tamam" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource GoalChip}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsPlantGoalDone}" Value="True">
+                        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DoneLight}, Dark={StaticResource DoneDark}}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <VerticalStackLayout>
+                    <Label Text="Dik ya da sula" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                    <Label Text="0 / 1" Style="{StaticResource Small}" HorizontalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsPlantGoalDone}" Value="True">
+                                <Setter Property="Text" Value="Tamam" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
         </Grid>
 
-        <controls:BottomBar Grid.Row="3" Current="{x:Static app:Routes.Valley}" />
+        <!-- Actions -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="8" Padding="8,0,8,8">
+            <Border Grid.Column="0" Style="{StaticResource ButtonBase3D}">
+                <Grid>
+                    <Button Text="Besle" Style="{StaticResource ActionButton}" BackgroundColor="{StaticResource FeedButton}"
+                            Command="{Binding FeedCommand}" SemanticProperties.Description="Besle, 2 tohum" />
+                    <Image Source="icon_feed.png" Style="{StaticResource ActionIcon}" />
+                </Grid>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource ButtonBase3D}">
+                <Grid>
+                    <Button Text="Bitki dik" Style="{StaticResource ActionButton}" BackgroundColor="{StaticResource PlantButton}"
+                            Command="{Binding TogglePlantMenuCommand}" />
+                    <Image Source="icon_plant.png" Style="{StaticResource ActionIcon}" />
+                </Grid>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource ButtonBase3D}">
+                <Grid>
+                    <Button Text="Günü bitir" Style="{StaticResource ActionButton}" BackgroundColor="{StaticResource EndDayButton}"
+                            Command="{Binding EndDayCommand}" />
+                    <Image Source="icon_night.png" Style="{StaticResource ActionIcon}" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <controls:BottomBar Grid.Row="4" Current="{x:Static app:Routes.Valley}" />
 
         <!-- Morning event -->
-        <Grid Grid.RowSpan="4" IsVisible="{Binding IsEventOpen}" BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="20">
+        <Grid Grid.RowSpan="5" IsVisible="{Binding IsEventOpen}" BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="20">
             <Border Style="{StaticResource Panel}" Padding="20" VerticalOptions="Center" MaximumWidthRequest="380">
                 <VerticalStackLayout Spacing="12">
-                    <Label Text="{Binding EventTitle}" Style="{StaticResource Title}" FontSize="26" />
-                    <Label Text="{Binding EventText}" FontSize="17" />
+                    <Label Text="{Binding EventTitle}" Style="{StaticResource Title}" FontSize="32" />
+                    <Label Text="{Binding EventText}" FontSize="22" />
                     <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding EventChoices}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:EventChoice">

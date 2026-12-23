@@ -11,9 +11,6 @@
     Shell.TabBarIsVisible="False">
 
     <Grid RowDefinitions="*,Auto">
-        <Image Grid.RowSpan="2" Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Grid.RowSpan="2" Color="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" />
-
         <ScrollView>
             <VerticalStackLayout Padding="14,16" Spacing="11" MaximumWidthRequest="480">
 
@@ -21,7 +18,7 @@
                 <Border Style="{StaticResource Panel}" Padding="16,12">
                     <VerticalStackLayout Spacing="4">
                         <controls:PetView BindingContext="{Binding PetLook}" HeightRequest="190" SemanticProperties.Description="Karakterin" />
-                        <Label Text="{Binding Name}" Style="{StaticResource Title}" FontSize="30" HorizontalOptions="Center" />
+                        <Label Text="{Binding Name}" Style="{StaticResource Title}" FontSize="38" HorizontalOptions="Center" />
                         <Label Text="{Binding SpeciesAndStage}" Style="{StaticResource Accent}" HorizontalOptions="Center" />
                         <Label Text="{Binding Personality}" HorizontalTextAlignment="Center" />
                         <Border Style="{StaticResource SoftPanel}" HorizontalOptions="Center" Padding="14,5">
@@ -33,7 +30,7 @@
                 <!-- How it looks: the player chooses -->
                 <Border Style="{StaticResource Panel}" Padding="12">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="Aksesuar" Style="{StaticResource Title}" FontSize="19" />
+                        <Label Text="Aksesuar" Style="{StaticResource Title}" FontSize="24" />
                         <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="7" BindableLayout.ItemsSource="{Binding Accessories}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:LookChoice">
@@ -58,7 +55,7 @@
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </Grid>
-                        <Label Text="Renk" Style="{StaticResource Title}" FontSize="19" />
+                        <Label Text="Renk" Style="{StaticResource Title}" FontSize="24" />
                         <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="7" BindableLayout.ItemsSource="{Binding Colors}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:LookChoice">

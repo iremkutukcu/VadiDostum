@@ -9,22 +9,21 @@ public partial class BottomBar : ContentView
         InitializeComponent();
     }
 
-    /// <summary>The page that this bar is on. Its tab gets a different background.</summary>
+    /// <summary>The page that this bar is on. Its tab gets a line.</summary>
     public string Current
     {
         get => _current;
         set
         {
             _current = value;
-            var tab = value switch
+            var line = value switch
             {
-                Routes.Games => GamesTab,
-                Routes.Album => AlbumTab,
-                Routes.Character => CharacterTab,
-                _ => ValleyTab
+                Routes.Games => GamesTabLine,
+                Routes.Album => AlbumTabLine,
+                Routes.Character => CharacterTabLine,
+                _ => ValleyTabLine
             };
-            tab.SetDynamicResource(StyleProperty, "SoftPanel");
-            tab.Padding = 4;
+            line.IsVisible = true;
         }
     }
 

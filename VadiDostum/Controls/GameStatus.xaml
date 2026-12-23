@@ -14,10 +14,10 @@
         </Grid>
         <Grid ColumnDefinitions="Auto,*,Auto">
             <Border Style="{StaticResource Panel}" Padding="14,6">
-                <Label Text="{Binding ProgressText}" Style="{StaticResource Title}" FontSize="17" />
+                <Label Text="{Binding ProgressText}" Style="{StaticResource Title}" FontSize="22" />
             </Border>
             <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="14,6">
-                <Label Text="{Binding LimitText}" Style="{StaticResource Title}" FontSize="17" />
+                <Label Text="{Binding LimitText}" Style="{StaticResource Title}" FontSize="22" />
             </Border>
         </Grid>
         <Border Style="{StaticResource BarTrack}">

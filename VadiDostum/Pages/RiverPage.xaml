@@ -12,9 +12,6 @@
     Shell.TabBarIsVisible="False">
 
     <Grid>
-        <Image Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Color="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" />
-
         <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="14" MaximumWidthRequest="560">
             <controls:GameStatus />
 
@@ -23,13 +20,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:RiverCell">
                         <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}"
-                                StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="6">
-                            <Border.Background>
-                                <LinearGradientBrush EndPoint="0,1">
-                                    <GradientStop Color="{StaticResource WaterTop}" Offset="0" />
-                                    <GradientStop Color="{StaticResource WaterBottom}" Offset="1" />
-                                </LinearGradientBrush>
-                            </Border.Background>
+                                Style="{StaticResource Panel}" Background="{StaticResource Water}" Padding="6">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer
                                     Command="{Binding TapCommand, Source={RelativeSource AncestorType={x:Type vm:RiverViewModel}}, x:DataType=vm:RiverViewModel}"

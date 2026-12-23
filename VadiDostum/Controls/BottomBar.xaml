@@ -4,54 +4,56 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- Main menu at the bottom of the four main pages. -->
-    <Border Style="{StaticResource Panel}" StrokeShape="Rectangle" Padding="10,6">
-        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+    <!-- Main menu at the bottom of the four main pages. A line marks the open page. -->
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="92" Padding="8,4">
 
-            <Border x:Name="ValleyTab" Grid.Column="0" Style="{StaticResource Panel}" Padding="4"
-                    SemanticProperties.Description="Vadi sayfası">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnValleyTapped" />
-                </Border.GestureRecognizers>
-                <VerticalStackLayout>
-                    <Image Source="tab_valley.png" HeightRequest="32" WidthRequest="32" />
-                    <Label Text="Vadi" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="0" Spacing="2" SemanticProperties.Description="Vadi sayfası">
+            <VerticalStackLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnValleyTapped" />
+            </VerticalStackLayout.GestureRecognizers>
+            <Border Style="{StaticResource Panel}" Background="{StaticResource ValleyTab}" Padding="4" HorizontalOptions="Center">
+                <Image Source="tab_valley.png" HeightRequest="40" WidthRequest="50" />
             </Border>
+            <Label Text="Vadi" HorizontalOptions="Center" />
+            <BoxView x:Name="ValleyTabLine" HeightRequest="4" WidthRequest="66" IsVisible="False"
+                     Color="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
+        </VerticalStackLayout>
 
-            <Border x:Name="GamesTab" Grid.Column="1" Style="{StaticResource Panel}" Padding="4"
-                    SemanticProperties.Description="Oyunlar sayfası">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnGamesTapped" />
-                </Border.GestureRecognizers>
-                <VerticalStackLayout>
-                    <Image Source="trash_sise.png" HeightRequest="32" WidthRequest="32" />
-                    <Label Text="Oyunlar" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="1" Spacing="2" SemanticProperties.Description="Oyunlar sayfası">
+            <VerticalStackLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnGamesTapped" />
+            </VerticalStackLayout.GestureRecognizers>
+            <Border Style="{StaticResource Panel}" Background="{StaticResource GamesTab}" Padding="4" HorizontalOptions="Center">
+                <Image Source="tab_games.png" HeightRequest="40" WidthRequest="50" />
             </Border>
+            <Label Text="Oyunlar" HorizontalOptions="Center" />
+            <BoxView x:Name="GamesTabLine" HeightRequest="4" WidthRequest="66" IsVisible="False"
+                     Color="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
+        </VerticalStackLayout>
 
-            <Border x:Name="AlbumTab" Grid.Column="2" Style="{StaticResource Panel}" Padding="4"
-                    SemanticProperties.Description="Albüm sayfası">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnAlbumTapped" />
-                </Border.GestureRecognizers>
-                <VerticalStackLayout>
-                    <Image Source="animal_kelebek.png" HeightRequest="32" WidthRequest="32" />
-                    <Label Text="Albüm" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="2" Spacing="2" SemanticProperties.Description="Albüm sayfası">
+            <VerticalStackLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnAlbumTapped" />
+            </VerticalStackLayout.GestureRecognizers>
+            <Border Style="{StaticResource Panel}" Background="{StaticResource AlbumTab}" Padding="4" HorizontalOptions="Center">
+                <Image Source="tab_album.png" HeightRequest="40" WidthRequest="50" />
             </Border>
+            <Label Text="Albüm" HorizontalOptions="Center" />
+            <BoxView x:Name="AlbumTabLine" HeightRequest="4" WidthRequest="66" IsVisible="False"
+                     Color="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
+        </VerticalStackLayout>
 
-            <Border x:Name="CharacterTab" Grid.Column="3" Style="{StaticResource Panel}" Padding="4"
-                    SemanticProperties.Description="Karakter sayfası">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnCharacterTapped" />
-                </Border.GestureRecognizers>
-                <VerticalStackLayout>
-                    <Image Source="turtle_natural_baby_ok.png" HeightRequest="32" WidthRequest="32" />
-                    <Label Text="Karakter" Style="{StaticResource Small}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
+        <VerticalStackLayout Grid.Column="3" Spacing="2" SemanticProperties.Description="Karakter sayfası">
+            <VerticalStackLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCharacterTapped" />
+            </VerticalStackLayout.GestureRecognizers>
+            <Border Style="{StaticResource Panel}" Background="{StaticResource CharacterTab}" Padding="4" HorizontalOptions="Center">
+                <Image Source="tab_character.png" HeightRequest="40" WidthRequest="50" />
             </Border>
+            <Label Text="Karakter" HorizontalOptions="Center" />
+            <BoxView x:Name="CharacterTabLine" HeightRequest="4" WidthRequest="66" IsVisible="False"
+                     Color="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
+        </VerticalStackLayout>
 
-        </Grid>
-    </Border>
+    </Grid>
 </ContentView>

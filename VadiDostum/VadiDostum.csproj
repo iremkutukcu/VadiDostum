@@ -33,13 +33,14 @@
 
 	<ItemGroup>
 		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#C9DDF0" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#FFF3DC" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#C9DDF0" BaseSize="160,160" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FFF3DC" BaseSize="200,200" />
 
 		<!-- Images -->
-		<MauiImage Include="Resources\Images\*" />
+		<!-- Pixel art is already large. Resizing would blur the pixels. -->
+		<MauiImage Include="Resources\Images\*" Resize="false" />
 
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />

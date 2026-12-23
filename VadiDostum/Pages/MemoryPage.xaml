@@ -12,9 +12,6 @@
     Shell.TabBarIsVisible="False">
 
     <Grid>
-        <Image Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Color="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" />
-
         <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Padding="14" MaximumWidthRequest="560">
             <controls:GameStatus />
 
@@ -23,8 +20,8 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:CardView">
                         <Border Grid.Row="{Binding Row}" Grid.Column="{Binding Column}"
-                                Background="{StaticResource CardFace}" Stroke="{StaticResource CardFace}"
-                                StrokeThickness="4" StrokeShape="RoundRectangle 16" Padding="0">
+                                Background="{StaticResource CardFace}" Stroke="{StaticResource Ink}"
+                                StrokeThickness="4" StrokeShape="RoundRectangle 7" Padding="0">
                             <Border.Triggers>
                                 <DataTrigger TargetType="Border" Binding="{Binding IsMatched}" Value="True">
                                     <Setter Property="Stroke" Value="{StaticResource Match}" />

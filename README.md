@@ -6,7 +6,7 @@ A virtual pet game about nature. You choose an egg, clean a polluted valley, and
 
 Final project for CET 301 (Visual Programming Platforms in Education), Boğaziçi University, Fall 2026. Written in C# with .NET MAUI. The game itself is in Turkish.
 
-![The first page, the valley, a mini game and the list of games](docs/screenshots/overview.png)
+![The first page, the valley, the cottage, a mini game, the character and planting](docs/screenshots/overview.png)
 
 ## What you can learn from it
 
@@ -19,7 +19,9 @@ Final project for CET 301 (Visual Programming Platforms in Education), Boğaziç
 1. Choose one of three eggs and give it a name. Each character has a different power.
 2. Every day has three goals: collect the trash, win one mini game, plant or water something.
 3. When all three are done, end the day and your streak grows. If one is missing, the streak starts again.
-4. Six animals move in when the valley is ready for them. The album tells you what they need.
+4. Six animals move in as neighbours when the valley is ready for them. The album tells you what they need.
+5. Every plant gives one tea ingredient each morning. Tap the house to enter the cottage, brew tea by recipe and buy furniture with your seeds.
+6. A neighbour with a "!" has a request: a tea, water for a plant, or a won game. Help, then tap the neighbour again to get seeds and a friendship heart.
 
 The player never ticks a goal as done. The game checks every goal itself.
 
@@ -29,11 +31,13 @@ The player never ticks a goal as done. The game checks every goal itself.
 |---|---|
 | `CreatePage` | Opens the saved game, or lets you choose an egg |
 | `ValleyPage` | The pet, the valley, daily goals, planting, morning event |
+| `CottagePage` | Brew tea from the plants of the valley, buy furniture for the room |
 | `GamesPage` | The list of mini games |
 | `RiverPage` | Tap the trash in the river, not the animals |
 | `MemoryPage` | Find the pairs with a limited number of moves |
 | `SortPage` | Send waste to the right bin before the time is up |
-| `AlbumPage` | The animals that came, and how to meet the others |
+| `AlbumPage` | The neighbours, their friendship hearts, and how to meet the others |
+| `CharacterPage` | Details and growth of the pet, its colour and accessory, starting again |
 
 ## How to run
 
@@ -67,7 +71,7 @@ dotnet test VadiDostum.Tests
 
 | Folder | What is in it |
 |---|---|
-| `Models` | The rules of the game (`Valley`) and the three mini games. No MAUI code, so it can be tested. |
+| `Models` | The rules of the game (`Valley`, in three files) and the three mini games. No MAUI code, so it can be tested. |
 | `Services` | Fixed content (`Catalog`), the open game (`GameSession`), SQLite (`SqliteValleyStore`) |
 | `ViewModels` | One for each page. They turn the model into text, pictures and commands. |
 | `Pages`, `Controls` | XAML. Code-behind only has things that belong to the screen: animation, menu taps and the timer. |
@@ -83,4 +87,4 @@ One tap travels like this: `ValleyPage.xaml` → `TapItemCommand` in `ValleyView
 
 ## Credits
 
-The drawings were made for this project. Fonts: Baloo 2 and Nunito, SIL Open Font License (see `licenses`).
+The pixel art was made for this project. Font: VT323, SIL Open Font License (see `licenses`).
