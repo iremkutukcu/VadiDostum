@@ -39,9 +39,9 @@ public static class Catalog
 
     public static readonly List<PlantType> Plants =
     [
-        new("papatya", "Papatya", Price: 4, HealthBonus: 5, Size: 60),
-        new("cali", "Çalı", Price: 7, HealthBonus: 8, Size: 78),
-        new("agac", "Ağaç", Price: 11, HealthBonus: 12, Size: 112)
+        new("papatya", "Papatya", Price: 4, HealthBonus: 5, Size: 60, "Papatya"),
+        new("cali", "Çalı", Price: 7, HealthBonus: 8, Size: 78, "Böğürtlen"),
+        new("agac", "Ağaç", Price: 11, HealthBonus: 12, Size: 112, "Ihlamur")
     ];
 
     public static readonly List<TrashType> Trash =
@@ -58,12 +58,18 @@ public static class Catalog
 
     public static readonly List<AnimalType> Animals =
     [
-        new("kelebek", "Kelebek", "2 papatya büyüt.", "Kelebekler çiçekten çiçeğe konarken polen taşır."),
-        new("kirpi", "Kirpi", "1 çalı büyüt.", "Kirpiler çalı diplerine saklanır, geceleri böcek avlar."),
-        new("kus", "Mavi kuş", "1 ağaç büyüt.", "Kuşlar yuva kurar ve tohumları uzağa taşır."),
-        new("balik", "Balık", "Vadi sağlığını 60 yap.", "Balıklar yaşamak için temiz ve oksijenli suya ihtiyaç duyar."),
-        new("kurbaga", "Kurbağa", "Vadi sağlığını 80 yap.", "Kurbağaların derisi hassastır, kirli suda yaşayamazlar."),
-        new("tavsan", "Tavşan", "Zinciri 3 güne çıkar.", "Tavşanlar otlarla beslenir, güvenli yuvalara yerleşir.")
+        new("kelebek", "Kelebek", "2 papatya büyüt.", "Kelebekler çiçekten çiçeğe konarken polen taşır.",
+            "Lila", "Hayalperest, her çiçeğe bir isim takar.", "Bugün rüzgar çok nazik, değil mi?"),
+        new("kirpi", "Kirpi", "1 çalı büyüt.", "Kirpiler çalı diplerine saklanır, geceleri böcek avlar.",
+            "Fındık", "Utangaç ama çok iyi kalpli.", "Şey... Selam! Dikenlerime dikkat et."),
+        new("kus", "Mavi kuş", "1 ağaç büyüt.", "Kuşlar yuva kurar ve tohumları uzağa taşır.",
+            "Bulut", "Şarkı söylemeden duramaz.", "Yeni bir şarkı buldum, dinler misin?"),
+        new("balik", "Balık", "Vadi sağlığını 60 yap.", "Balıklar yaşamak için temiz ve oksijenli suya ihtiyaç duyar.",
+            "Mercan", "Meraklı, her şeyi sorar.", "Suyun üstünde hava nasıl?"),
+        new("kurbaga", "Kurbağa", "Vadi sağlığını 80 yap.", "Kurbağaların derisi hassastır, kirli suda yaşayamazlar.",
+            "Yosun", "Sakin, yağmuru çok sever.", "Vrak! Nilüferimde yer var, gel otur."),
+        new("tavsan", "Tavşan", "Zinciri 3 güne çıkar.", "Tavşanlar otlarla beslenir, güvenli yuvalara yerleşir.",
+            "Pamuk", "Enerjik, hep acelesi vardır.", "Koşuya çıkıyorum, sen de gelsene!")
     ];
 
     public static readonly List<ValleyEvent> Events =
@@ -92,6 +98,39 @@ public static class Catalog
             new("Uzmana götür", "Enerji -20, mutluluk +15", Energy: -20, Happiness: 15),
             new("Uzaktan izle", "Mutluluk -8", Happiness: -8)
         ])
+    ];
+
+    public static readonly List<TeaRecipe> Teas =
+    [
+        new("papatya", "Papatya çayı", ["papatya", "papatya"], Happiness: 15, Energy: 5),
+        new("meyve", "Meyve çayı", ["papatya", "cali"], Happiness: 5, Energy: 20),
+        new("ihlamur", "Ihlamur çayı", ["agac", "agac"], Happiness: 20, Energy: 10),
+        new("orman", "Orman çayı", ["papatya", "cali", "agac"], Happiness: 15, Energy: 25)
+    ];
+
+    public static readonly List<FurnitureType> Furniture =
+    [
+        new("cicek", "Saksı", Price: 6),
+        new("hali", "Halı", Price: 8),
+        new("lamba", "Lamba", Price: 10),
+        new("tablo", "Tablo", Price: 12),
+        new("koltuk", "Koltuk", Price: 15),
+        new("kitaplik", "Kitaplık", Price: 18)
+    ];
+
+    // A saved neighbour keeps the number of its request, so add new requests to the end.
+    public static readonly List<NeighbourRequest> Requests =
+    [
+        new(RequestKind.Tea, "papatya", "Bana bir papatya çayı demler misin?"),
+        new(RequestKind.Tea, "meyve", "Canım meyve çayı çekti. Demler misin?"),
+        new(RequestKind.Tea, "ihlamur", "Biraz üşüttüm. Ihlamur çayı iyi gelir."),
+        new(RequestKind.Tea, "orman", "Orman çayını çok merak ediyorum!"),
+        new(RequestKind.Water, "papatya", "Papatyalar susamış. Birini sular mısın?"),
+        new(RequestKind.Water, "cali", "Çalılar susamış. Birini sular mısın?"),
+        new(RequestKind.Water, "agac", "Ağaçlar susamış. Birini sular mısın?"),
+        new(RequestKind.Game, nameof(GameKind.River), "Nehir temizliğinde bir oyun kazanır mısın?"),
+        new(RequestKind.Game, nameof(GameKind.Memory), "Doğa hafızasında bir oyun kazanır mısın?"),
+        new(RequestKind.Game, nameof(GameKind.Sort), "Atık bandında bir oyun kazanır mısın?")
     ];
 
     public static PlantType Plant(string code) => Plants.First(p => p.Code == code);

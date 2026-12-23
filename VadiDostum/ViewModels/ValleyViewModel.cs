@@ -82,6 +82,7 @@ public partial class ValleyViewModel : ObservableObject
         SceneItemKind.Trash => DoAsync(valley => valley.CollectTrash(item.Number)),
         SceneItemKind.Plant => DoAsync(valley => valley.WaterPlant(item.Number)),
         SceneItemKind.EmptyPlot => PlacePlantAsync(item.Number),
+        SceneItemKind.Animal => DoAsync(valley => valley.TalkTo(Catalog.Animals[item.Number].Code)),
         _ => Task.CompletedTask
     };
 
@@ -178,7 +179,12 @@ public partial class ValleyViewModel : ObservableObject
         foreach (var neighbour in valley.Neighbours)
         {
             var animal = Catalog.Animal(neighbour.Code);
-            items.Add(new(SceneItemKind.Animal, 0, animal.Image, animal.Name, SceneLayout.Animal(animal.Code)));
+            items.Add(new(SceneItemKind.Animal, Catalog.Animals.IndexOf(animal), animal.Image,
+                $"{animal.Nickname}, konuşmak için dokun", SceneLayout.Animal(animal.Code)));
+            if (neighbour.Request >= 0)
+                items.Add(new(SceneItemKind.Animal, Catalog.Animals.IndexOf(animal),
+                    neighbour.IsRequestDone ? "mark_heart.png" : "mark_request.png",
+                    $"{animal.Nickname} seni çağırıyor", SceneLayout.Mark(animal.Code)));
         }
 
         foreach (var plant in valley.Plants)

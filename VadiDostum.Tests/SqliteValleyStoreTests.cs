@@ -22,6 +22,9 @@ public class SqliteValleyStoreTests
         session.Valley.AddPlant(2, Catalog.Plant("cali"));
         session.Valley.CollectTrash(session.Valley.Trash[0].Spot);
         session.Valley.EndDay();
+        session.Valley.BuyFurniture(Catalog.Furniture[0]);
+        session.Valley.Pet.Accessory = "bow";
+        session.Valley.Neighbours[0].Friendship = 2;
         await session.SaveAsync();
         await session.SaveAsync();
 
@@ -35,6 +38,10 @@ public class SqliteValleyStoreTests
         Assert.Equal(Valley.TrashPerDay, valley.Trash.Count);
         Assert.Equal("Kirpi", Catalog.Animal(Assert.Single(valley.Neighbours).Code).Name);
         Assert.NotNull(valley.CurrentEvent);
+        Assert.Equal(1, valley.CountInBasket("cali"));
+        Assert.True(valley.HasFurniture(Catalog.Furniture[0].Code));
+        Assert.Equal("bow", valley.Pet.Accessory);
+        Assert.Equal(2, valley.Neighbours[0].Friendship);
     }
 
     [Fact]

@@ -29,6 +29,8 @@ public class SqliteValleyStore : IValleyStore
             await connection.CreateTableAsync<Plant>();
             await connection.CreateTableAsync<TrashPiece>();
             await connection.CreateTableAsync<Neighbour>();
+            await connection.CreateTableAsync<BasketItem>();
+            await connection.CreateTableAsync<OwnedFurniture>();
             _connection = connection;
             return connection;
         }
@@ -48,7 +50,9 @@ public class SqliteValleyStore : IValleyStore
             pet,
             await connection.Table<Plant>().ToListAsync(),
             await connection.Table<TrashPiece>().ToListAsync(),
-            await connection.Table<Neighbour>().ToListAsync());
+            await connection.Table<Neighbour>().ToListAsync(),
+            await connection.Table<BasketItem>().ToListAsync(),
+            await connection.Table<OwnedFurniture>().ToListAsync());
     }
 
     /// <summary>Writes everything in one transaction: either all of it is saved or none of it.</summary>
@@ -58,6 +62,8 @@ public class SqliteValleyStore : IValleyStore
         var plants = valley.Plants.ToList();
         var trash = valley.Trash.ToList();
         var neighbours = valley.Neighbours.ToList();
+        var basket = valley.Basket.ToList();
+        var furniture = valley.Furniture.ToList();
 
         var connection = await ConnectAsync();
         await connection.RunInTransactionAsync(db =>
@@ -67,6 +73,8 @@ public class SqliteValleyStore : IValleyStore
             db.InsertAll(plants, runInTransaction: false);
             db.InsertAll(trash, runInTransaction: false);
             db.InsertAll(neighbours, runInTransaction: false);
+            db.InsertAll(basket, runInTransaction: false);
+            db.InsertAll(furniture, runInTransaction: false);
         });
     }
 
@@ -82,5 +90,7 @@ public class SqliteValleyStore : IValleyStore
         db.DeleteAll<Plant>();
         db.DeleteAll<TrashPiece>();
         db.DeleteAll<Neighbour>();
+        db.DeleteAll<BasketItem>();
+        db.DeleteAll<OwnedFurniture>();
     }
 }

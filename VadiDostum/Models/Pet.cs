@@ -36,6 +36,7 @@ public class Pet
     public bool PlantedToday { get; set; }
     public int MealsToday { get; set; }
     public int HugsToday { get; set; }
+    public int TeasToday { get; set; }
 
     public int RiverLevel { get; set; } = 1;
     public int MemoryLevel { get; set; } = 1;

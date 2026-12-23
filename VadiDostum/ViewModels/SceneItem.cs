@@ -15,6 +15,7 @@ public static class SceneLayout
     private const double DesignHeight = 844;
     private const double TrashSize = 56;
     private const double SeedlingSize = 56;
+    private const double MarkSize = 30;
 
     // Bottom centre of each plot.
     private static readonly Point[] Plots =
@@ -34,6 +35,10 @@ public static class SceneLayout
     };
 
     public static Rect Animal(string code) => ToRatio(Animals[code]);
+
+    /// <summary>The small sign above an animal that has a request.</summary>
+    public static Rect Mark(string code) =>
+        ToRatio(new Rect(Animals[code].Center.X - MarkSize / 2, Animals[code].Y - MarkSize + 4, MarkSize, MarkSize));
 
     public static Rect Trash(int spot) =>
         ToRatio(new Rect(TrashSpots[spot].X, TrashSpots[spot].Y, TrashSize, TrashSize));

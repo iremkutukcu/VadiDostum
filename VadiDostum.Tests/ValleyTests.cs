@@ -273,4 +273,116 @@ public class ValleyTests
             }
         }
     }
+
+    [Fact]
+    public void Plants_FillTheBasketEveryMorning()
+    {
+        var valley = NewValley();
+        valley.Pet.Seeds = 50;
+        valley.AddPlant(0, Catalog.Plant("papatya"));
+        valley.AddPlant(1, Catalog.Plant("papatya"));
+
+        valley.EndDay();
+        Assert.Equal(2, valley.CountInBasket("papatya"));
+
+        for (int day = 0; day < 10; day++) valley.EndDay();
+        Assert.Equal(Valley.BasketLimit, valley.CountInBasket("papatya"));
+    }
+
+    [Fact]
+    public void BrewTea_UsesIngredients_OnlyWhenTheRecipeIsRight()
+    {
+        var valley = NewValley();
+        valley.Basket.Add(new BasketItem { PlantCode = "papatya", Count = 3 });
+        valley.Basket.Add(new BasketItem { PlantCode = "cali", Count = 1 });
+        valley.Pet.Energy = 10;
+
+        valley.BrewTea(["cali", "cali"]);
+        valley.BrewTea(["agac", "agac"]);
+        Assert.Equal(3, valley.CountInBasket("papatya"));
+        Assert.Equal(0, valley.Pet.TeasToday);
+
+        valley.BrewTea(["cali", "papatya"]);
+        Assert.Equal(2, valley.CountInBasket("papatya"));
+        Assert.Equal(0, valley.CountInBasket("cali"));
+        Assert.Equal(30, valley.Pet.Energy);
+
+        valley.BrewTea(["papatya", "papatya"]);
+        Assert.Equal(Valley.TeasPerDay, valley.Pet.TeasToday);
+        valley.Basket.First().Count = 5;
+        valley.BrewTea(["papatya", "papatya"]);
+        Assert.Equal(5, valley.CountInBasket("papatya"));
+    }
+
+    [Fact]
+    public void Furniture_IsBoughtOnce_AndMakesTeaNicer()
+    {
+        var valley = NewValley();
+        var rug = Catalog.Furniture.First(f => f.Code == "hali");
+
+        valley.Pet.Seeds = rug.Price - 1;
+        valley.BuyFurniture(rug);
+        Assert.Empty(valley.Furniture);
+
+        valley.Pet.Seeds = 40;
+        valley.BuyFurniture(rug);
+        valley.BuyFurniture(rug);
+        Assert.Single(valley.Furniture);
+        Assert.Equal(40 - rug.Price, valley.Pet.Seeds);
+
+        valley.Pet.Happiness = 10;
+        valley.Basket.Add(new BasketItem { PlantCode = "papatya", Count = 2 });
+        valley.BrewTea(["papatya", "papatya"]);
+        Assert.Equal(10 + 15 + Valley.HappinessPerFurniture, valley.Pet.Happiness);
+    }
+
+    [Fact]
+    public void EveryRequest_CanBeDone_AndGivesFriendship()
+    {
+        for (int number = 0; number < Catalog.Requests.Count; number++)
+        {
+            var valley = NewValley();
+            valley.Pet.Energy = 100;
+            foreach (var plant in Catalog.Plants)
+            {
+                valley.Plants.Add(new Plant { Plot = valley.Plants.Count, Code = plant.Code });
+                valley.Basket.Add(new BasketItem { PlantCode = plant.Code, Count = 3 });
+            }
+            var neighbour = new Neighbour { Code = "tavsan", Request = number };
+            valley.Neighbours.Add(neighbour);
+
+            valley.TalkTo("tavsan");
+            Assert.Equal(0, neighbour.Friendship);
+
+            var request = Catalog.Requests[number];
+            if (request.Kind == RequestKind.Tea)
+                valley.BrewTea(Catalog.Teas.First(t => t.Code == request.Target).Ingredients);
+            else if (request.Kind == RequestKind.Water)
+                valley.WaterPlant(valley.Plants.First(p => p.Code == request.Target).Plot);
+            else
+                valley.FinishGame(Enum.Parse<GameKind>(request.Target), won: true);
+
+            Assert.True(neighbour.IsRequestDone, request.Text);
+            int seeds = valley.Pet.Seeds;
+            valley.TalkTo("tavsan");
+            Assert.Equal(1, neighbour.Friendship);
+            Assert.Equal(seeds + Valley.RequestReward, valley.Pet.Seeds);
+            Assert.Equal(-1, neighbour.Request);
+        }
+    }
+
+    [Fact]
+    public void Neighbours_OnlyAskForThingsThePlayerCanDo()
+    {
+        var valley = NewValley();
+        valley.Neighbours.Add(new Neighbour { Code = "tavsan" });
+
+        for (int day = 0; day < 40; day++)
+        {
+            valley.Neighbours[0].Request = -1;
+            valley.EndDay();
+            // There are no plants, so only games are possible.
+            Assert.Equal(RequestKind.Game, Catalog.Requests[valley.Neighbours[0].Request].Kind);
+        }
+    }
 }

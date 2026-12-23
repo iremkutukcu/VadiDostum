@@ -5,8 +5,9 @@ namespace VadiDostum.Models;
 /// <summary>
 /// The rules of the game. This class knows nothing about screens or the database,
 /// so the tests can use it directly. Every action returns the sentence the pet says.
+/// The class is in three files: this one, Valley.Cottage.cs and Valley.Neighbours.cs.
 /// </summary>
-public class Valley
+public partial class Valley
 {
     public const int PlotCount = 6;
     public const int TrashSpotCount = 8;
@@ -24,20 +25,25 @@ public class Valley
     public List<Plant> Plants { get; }
     public List<TrashPiece> Trash { get; }
     public List<Neighbour> Neighbours { get; }
+    public List<BasketItem> Basket { get; }
+    public List<OwnedFurniture> Furniture { get; }
 
-    public Valley(Pet pet, List<Plant> plants, List<TrashPiece> trash, List<Neighbour> neighbours, Random? random = null)
+    public Valley(Pet pet, List<Plant> plants, List<TrashPiece> trash, List<Neighbour> neighbours,
+        List<BasketItem> basket, List<OwnedFurniture> furniture, Random? random = null)
     {
         Pet = pet;
         Plants = plants;
         Trash = trash;
         Neighbours = neighbours;
+        Basket = basket;
+        Furniture = furniture;
         _random = random ?? new Random();
     }
 
     /// <summary>Starts a new game on day 1 with a polluted valley.</summary>
     public static Valley CreateNew(string name, string species, Random? random = null)
     {
-        var valley = new Valley(new Pet { Name = name, Species = species }, [], [], [], random);
+        var valley = new Valley(new Pet { Name = name, Species = species }, [], [], [], [], [], random);
         valley.ScatterTrash();
         return valley;
     }
@@ -84,6 +90,7 @@ public class Valley
         if (Pet.Energy < WateringEnergy) return "Sulamak için enerjim kalmadı.";
 
         plant.WateredToday = true;
+        CompleteRequests(RequestKind.Water, plant.Code);
         Pet.PlantedToday = true;
         return Change($"{Catalog.Plant(plant.Code).Name} suyunu içti!",
             energy: -WateringEnergy, health: 2, experience: 2);
@@ -129,13 +136,16 @@ public class Valley
         Pet.PlantedToday = false;
         Pet.MealsToday = 0;
         Pet.HugsToday = 0;
+        Pet.TeasToday = 0;
 
         foreach (var plant in Plants)
         {
             plant.AgeInDays++;
             plant.WateredToday = false;
+            AddToBasket(plant.Code);
         }
         ScatterTrash();
+        AskForHelp();
 
         string message = success
             ? $"Günaydın! Zincir uzadı, {StreakReward} tohum kazandık."
@@ -197,6 +207,7 @@ public class Valley
                 ? "Sonraki seviye açıldı, daha zor olacak."
                 : "En yüksek seviyeyi geçtin.";
             Pet.WonGameToday = true;
+            CompleteRequests(RequestKind.Game, kind.ToString());
             SetLevel(kind, Math.Min(MiniGame.MaxLevel, level + 1));
             news = Change("", seeds: reward, happiness: 15, health: 4, experience: 20 + 10 * level);
         }
@@ -230,7 +241,7 @@ public class Valley
         Pet.Experience += experience;
 
         var newcomer = WelcomeAnimals();
-        if (newcomer is not null) return $"Yeni bir komşumuz var: {newcomer.Name}!";
+        if (newcomer is not null) return $"Yeni bir komşumuz var: {newcomer.Nickname}!";
 
         if (Pet.Stage != stageBefore)
             return Pet.Stage == PetStage.Baby ? "Çatırt! Yumurtadan çıktım!" : "Büyüdüm! Artık yetişkinim.";

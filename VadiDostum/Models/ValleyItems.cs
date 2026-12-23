@@ -28,6 +28,34 @@ public class TrashPiece
 [Table("animals")]
 public class Neighbour
 {
+    public const int BestFriendship = 5;
+
+    [PrimaryKey]
+    public string Code { get; set; } = "";
+
+    /// <summary>Number of hearts, from 0 to 5. It grows with every request you help with.</summary>
+    public int Friendship { get; set; }
+
+    /// <summary>Number of the request in Catalog.Requests, or -1 if there is none.</summary>
+    public int Request { get; set; } = -1;
+
+    public bool IsRequestDone { get; set; }
+}
+
+/// <summary>Tea ingredients in the basket. The code is the plant they come from.</summary>
+[Table("basket")]
+public class BasketItem
+{
+    [PrimaryKey]
+    public string PlantCode { get; set; } = "";
+
+    public int Count { get; set; }
+}
+
+/// <summary>A piece of furniture that stands in the cottage.</summary>
+[Table("furniture")]
+public class OwnedFurniture
+{
     [PrimaryKey]
     public string Code { get; set; } = "";
 }
