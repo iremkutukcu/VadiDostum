@@ -9,7 +9,21 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        ShowTheme();
     }
+
+    /// <summary>The game is always light, until the player chooses the dark theme.</summary>
+    public static bool IsDark
+    {
+        get => Preferences.Default.Get("dark", false);
+        set
+        {
+            Preferences.Default.Set("dark", value);
+            ShowTheme();
+        }
+    }
+
+    private static void ShowTheme() => Current!.UserAppTheme = IsDark ? AppTheme.Dark : AppTheme.Light;
 
     protected override Window CreateWindow(IActivationState? activationState)
     {

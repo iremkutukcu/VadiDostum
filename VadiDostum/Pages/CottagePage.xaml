@@ -20,7 +20,9 @@
                     <Label Text="{Binding Seeds}" Style="{StaticResource Title}" FontSize="22" />
                 </HorizontalStackLayout>
             </Border>
-            <Button Grid.Column="2" Text="Vadiye dön" Style="{StaticResource PlainButton}" Command="{Binding CloseCommand}" />
+            <Border Grid.Column="2" Style="{StaticResource ButtonBase3D}">
+                <Button Text="Vadiye dön" Style="{StaticResource PlainButton}" Command="{Binding CloseCommand}" />
+            </Border>
         </Grid>
 
         <!-- The room. Like the valley, it has a fixed size and is scaled to the window. -->
@@ -61,8 +63,12 @@
         </Grid>
 
         <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Padding="10,8,10,6">
-            <Button Text="Çay demle" Command="{Binding ShowTeaCommand}" />
-            <Button Grid.Column="1" Text="Mobilya al" Command="{Binding ShowShopCommand}" />
+            <Border Style="{StaticResource ButtonBase3D}">
+                <Button Text="Çay demle" Command="{Binding ShowTeaCommand}" />
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource ButtonBase3D}">
+                <Button Text="Mobilya al" Command="{Binding ShowShopCommand}" />
+            </Border>
         </Grid>
 
         <!-- Tea: recipes, ingredients and the teapot -->
@@ -134,8 +140,10 @@
                         </VerticalStackLayout>
                     </Grid>
                 </Border>
-                <Button Grid.Column="1" Text="Boşalt" Style="{StaticResource PlainButton}" VerticalOptions="Center"
-                        Command="{Binding EmptyPotCommand}" />
+                <Border Grid.Column="1" VerticalOptions="Center" Style="{StaticResource ButtonBase3D}">
+                    <Button Text="Boşalt" Style="{StaticResource PlainButton}"
+                            Command="{Binding EmptyPotCommand}" />
+                </Border>
                 <Border Grid.Column="2" Style="{StaticResource ButtonBase3D}" VerticalOptions="Center">
                     <Button Text="Demle" Style="{StaticResource ActionButton}" Padding="16,0"
                             BackgroundColor="{StaticResource FeedButton}" Command="{Binding BrewCommand}" />
@@ -154,10 +162,11 @@
                             <Image Source="{Binding Type.Image}" Aspect="AspectFit" />
                             <Label Grid.Column="1" Text="{Binding Type.Name}" Style="{StaticResource Small}"
                                    HorizontalOptions="Center" VerticalOptions="Center" />
-                            <Button Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding PriceText}" IsEnabled="{Binding CanBuy}"
-                                    MinimumHeightRequest="40" Padding="4,2"
-                                    Command="{Binding BuyCommand, Source={RelativeSource AncestorType={x:Type vm:CottageViewModel}}, x:DataType=vm:CottageViewModel}"
-                                    CommandParameter="{Binding .}" />
+                            <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource ButtonBase3D}">
+                                <Button Text="{Binding PriceText}" HeightRequest="36" IsEnabled="{Binding CanBuy}"
+                                        Command="{Binding BuyCommand, Source={RelativeSource AncestorType={x:Type vm:CottageViewModel}}, x:DataType=vm:CottageViewModel}"
+                                        CommandParameter="{Binding .}" />
+                            </Border>
                         </Grid>
                     </Border>
                 </DataTemplate>

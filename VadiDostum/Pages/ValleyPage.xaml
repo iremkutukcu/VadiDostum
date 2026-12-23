@@ -214,8 +214,8 @@
 
         <controls:BottomBar Grid.Row="4" Current="{x:Static app:Routes.Valley}" />
 
-        <!-- Event: first the choices, then the result -->
-        <Grid Grid.RowSpan="5" IsVisible="{Binding IsEventOpen}" BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="20">
+        <!-- Event: first the choices, then the result. Kind is pink, brave is yellow, clever is green. -->
+        <Grid Grid.RowSpan="5" IsVisible="{Binding IsEventOpen}" BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="20,6">
             <Border Style="{StaticResource Panel}" Padding="20,14" VerticalOptions="Center" MaximumWidthRequest="380">
                 <Grid>
                     <VerticalStackLayout Spacing="10">
@@ -225,7 +225,7 @@
                             </DataTrigger>
                         </VerticalStackLayout.Triggers>
                         <Border Style="{StaticResource SoftPanel}" Padding="14,8" HorizontalOptions="Center">
-                            <Image Source="{Binding EventImage}" HeightRequest="96" WidthRequest="96" />
+                            <Image Source="{Binding EventImage}" HeightRequest="84" WidthRequest="84" />
                         </Border>
                         <Label Text="{Binding EventTitle}" Style="{StaticResource Title}" FontSize="30" HorizontalOptions="Center" />
                         <Label Text="{Binding EventText}" FontSize="22" />
@@ -233,9 +233,20 @@
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:EventChoice">
                                     <VerticalStackLayout Spacing="1">
-                                        <Button Text="{Binding Option.Text}" IsEnabled="{Binding IsPossible}"
-                                                Command="{Binding ChooseOptionCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}"
-                                                CommandParameter="{Binding .}" />
+                                        <Border Style="{StaticResource ButtonBase3D}">
+                                            <Button Text="{Binding Option.Text}" IsEnabled="{Binding IsPossible}"
+                                                    Command="{Binding ChooseOptionCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}"
+                                                    CommandParameter="{Binding .}">
+                                                <Button.Triggers>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding Option.Trait}" Value="Kind">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource EndDayButton}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Button" Binding="{Binding Option.Trait}" Value="Brave">
+                                                        <Setter Property="BackgroundColor" Value="{StaticResource FeedButton}" />
+                                                    </DataTrigger>
+                                                </Button.Triggers>
+                                            </Button>
+                                        </Border>
                                         <Label Text="{Binding Hint}" Style="{StaticResource Accent}" HorizontalOptions="Center" />
                                     </VerticalStackLayout>
                                 </DataTemplate>
@@ -252,7 +263,9 @@
                         <Border Style="{StaticResource SoftPanel}" Padding="14,5" HorizontalOptions="Center">
                             <Label Text="{Binding ResultTrait}" />
                         </Border>
-                        <Button Text="Devam" Command="{Binding CloseResultCommand}" />
+                        <Border Style="{StaticResource ButtonBase3D}">
+                            <Button Text="Devam" Command="{Binding CloseResultCommand}" />
+                        </Border>
                     </VerticalStackLayout>
                 </Grid>
             </Border>

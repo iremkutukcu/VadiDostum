@@ -79,35 +79,7 @@
     </Style>
 
     <!-- Buttons -->
-    <Style x:Key="MainButton" TargetType="Button">
-        <Setter Property="FontFamily" Value="PixelFont" />
-        <Setter Property="FontSize" Value="22" />
-        <Setter Property="CornerRadius" Value="7" />
-        <Setter Property="MinimumHeightRequest" Value="48" />
-        <Setter Property="Padding" Value="10,6" />
-        <Setter Property="BorderWidth" Value="3" />
-        <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
-        <Setter Property="TextColor" Value="{StaticResource Ink}" />
-        <Setter Property="BackgroundColor" Value="{StaticResource Lilac}" />
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="Disabled">
-                        <VisualState.Setters>
-                            <Setter Property="TextColor" Value="{StaticResource DisabledText}" />
-                            <Setter Property="BackgroundColor" Value="{StaticResource DisabledFill}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
-    </Style>
-
-    <!-- A button without a style gets the green one -->
-    <Style TargetType="Button" BasedOn="{StaticResource MainButton}" />
-
-    <!-- Action buttons look raised: the dark box behind them is thicker at the bottom.
+    <!-- Every button looks raised: the dark box behind them is thicker at the bottom.
          While the button is pressed it moves down and covers that edge. -->
     <Style x:Key="ButtonBase3D" TargetType="Border">
         <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
@@ -149,6 +121,12 @@
         </Setter>
     </Style>
 
+    <!-- A button without a style: the way forward -->
+    <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="BackgroundColor" Value="{StaticResource PlantButton}" />
+    </Style>
+
     <Style x:Key="ActionIcon" TargetType="Image">
         <Setter Property="HeightRequest" Value="26" />
         <Setter Property="WidthRequest" Value="26" />
@@ -158,13 +136,16 @@
         <Setter Property="InputTransparent" Value="True" />
     </Style>
 
-    <Style x:Key="PlainButton" TargetType="Button" BasedOn="{StaticResource MainButton}">
+    <!-- Going back or cancelling -->
+    <Style x:Key="PlainButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="HeightRequest" Value="38" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
         <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PanelLight}, Dark={StaticResource SoftDark}}" />
     </Style>
 
-    <Style x:Key="BinButton" TargetType="Button" BasedOn="{StaticResource MainButton}">
-        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+    <Style x:Key="BinButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+        <Setter Property="Padding" Value="8,0" />
         <Setter Property="FontSize" Value="28" />
         <Setter Property="HeightRequest" Value="80" />
     </Style>

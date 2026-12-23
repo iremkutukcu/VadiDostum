@@ -42,9 +42,11 @@
                                 <Label Text="{Binding Title}" Style="{StaticResource Title}" FontSize="28" />
                                 <Label Text="{Binding LevelText}" Style="{StaticResource Accent}" />
                                 <Label Text="{Binding Text}" FontSize="18" />
-                                <Button Text="Oyna (20 enerji)" Margin="0,6,0,0"
-                                        Command="{Binding PlayCommand, Source={RelativeSource AncestorType={x:Type vm:GamesViewModel}}, x:DataType=vm:GamesViewModel}"
-                                        CommandParameter="{Binding .}" />
+                                <Border Margin="0,6,0,0" Style="{StaticResource ButtonBase3D}">
+                                    <Button Text="Oyna (20 enerji)"
+                                            Command="{Binding PlayCommand, Source={RelativeSource AncestorType={x:Type vm:GamesViewModel}}, x:DataType=vm:GamesViewModel}"
+                                            CommandParameter="{Binding .}" />
+                                </Border>
                             </VerticalStackLayout>
                         </Grid>
                     </Border>

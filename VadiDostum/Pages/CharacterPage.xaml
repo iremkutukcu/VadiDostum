@@ -33,7 +33,9 @@
                         <Label Text="Huyu" Style="{StaticResource Title}" FontSize="24" />
                         <Label Text="{Binding Nature}" />
                         <Label Text="{Binding Traits}" Style="{StaticResource Accent}" />
-                        <Button Text="Yaşam günlüğünü oku" Command="{Binding OpenDiaryCommand}" />
+                        <Border Style="{StaticResource ButtonBase3D}">
+                            <Button Text="Yaşam günlüğünü oku" Command="{Binding OpenDiaryCommand}" />
+                        </Border>
                     </VerticalStackLayout>
                 </Border>
 
@@ -158,7 +160,12 @@
                     </Border.Triggers>
                     <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
                 </Border>
-                <Button Text="Baştan başla" Style="{StaticResource PlainButton}" Command="{Binding RestartCommand}" />
+                <Border Style="{StaticResource ButtonBase3D}">
+                    <Button Text="{Binding ThemeButtonText}" Style="{StaticResource PlainButton}" Command="{Binding ChangeThemeCommand}" />
+                </Border>
+                <Border Style="{StaticResource ButtonBase3D}">
+                    <Button Text="Baştan başla" Style="{StaticResource PlainButton}" Command="{Binding RestartCommand}" />
+                </Border>
 
             </VerticalStackLayout>
         </ScrollView>

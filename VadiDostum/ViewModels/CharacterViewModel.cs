@@ -41,6 +41,7 @@ public partial class CharacterViewModel : ObservableObject
     [ObservableProperty] private int _day;
     [ObservableProperty] private int _streak;
     [ObservableProperty] private int _neighbourCount;
+    [ObservableProperty] private string _themeButtonText = "";
     [ObservableProperty] private string _errorMessage = "";
 
     public void Refresh()
@@ -75,6 +76,7 @@ public partial class CharacterViewModel : ObservableObject
         IsBabyReached = pet.Stage != PetStage.Egg;
         IsGrownReached = pet.Stage == PetStage.Grown;
 
+        ThemeButtonText = App.IsDark ? "Açık temaya geç" : "Koyu temaya geç";
         Day = pet.Day;
         Streak = pet.Streak;
         NeighbourCount = valley.Neighbours.Count;
@@ -109,6 +111,13 @@ public partial class CharacterViewModel : ObservableObject
             Debug.WriteLine(ex);
             ErrorMessage = "Görünüm kaydedilemedi. Lütfen tekrar dene.";
         }
+    }
+
+    [RelayCommand]
+    private void ChangeTheme()
+    {
+        App.IsDark = !App.IsDark;
+        Refresh();
     }
 
     [RelayCommand]

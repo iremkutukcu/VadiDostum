@@ -26,6 +26,8 @@ Final project for CET 301 (Visual Programming Platforms in Education), Boğaziç
 
 The player never ticks a goal as done. The game checks every goal itself.
 
+The game always opens in its light pastel theme. A button at the bottom of the character page switches to the dark theme and back.
+
 ## Pages
 
 | Page | What it does |

@@ -27,6 +27,8 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Grid.Row="2" Text="Geri dön" Style="{StaticResource PlainButton}" Command="{Binding CloseCommand}" />
+        <Border Grid.Row="2" Style="{StaticResource ButtonBase3D}">
+            <Button Text="Geri dön" Style="{StaticResource PlainButton}" Command="{Binding CloseCommand}" />
+        </Border>
     </Grid>
 </ContentPage>

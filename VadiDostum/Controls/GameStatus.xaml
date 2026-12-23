@@ -10,7 +10,9 @@
     <VerticalStackLayout Spacing="8">
         <Grid ColumnDefinitions="*,Auto">
             <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" />
-            <Button Grid.Column="1" Text="Bırak" Style="{StaticResource PlainButton}" Command="{Binding GiveUpCommand}" />
+            <Border Grid.Column="1" Style="{StaticResource ButtonBase3D}">
+                <Button Text="Bırak" Style="{StaticResource PlainButton}" Command="{Binding GiveUpCommand}" />
+            </Border>
         </Grid>
         <Grid ColumnDefinitions="Auto,*,Auto">
             <Border Style="{StaticResource Panel}" Padding="14,6">

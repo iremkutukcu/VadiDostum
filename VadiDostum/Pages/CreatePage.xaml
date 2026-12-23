@@ -15,7 +15,9 @@
             <Border IsVisible="{Binding CanRetry}" Style="{StaticResource Panel}" Padding="20">
                 <VerticalStackLayout Spacing="14">
                     <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
-                    <Button Text="Tekrar dene" Command="{Binding LoadCommand}" />
+                    <Border Style="{StaticResource ButtonBase3D}">
+                        <Button Text="Tekrar dene" Command="{Binding LoadCommand}" />
+                    </Border>
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>
@@ -81,7 +83,9 @@
                                 </DataTrigger>
                             </Label.Triggers>
                         </Label>
-                        <Button Text="Vadiye git" Command="{Binding StartCommand}" />
+                        <Border Style="{StaticResource ButtonBase3D}">
+                            <Button Text="Vadiye git" Command="{Binding StartCommand}" />
+                        </Border>
                     </VerticalStackLayout>
                 </Border>
 
