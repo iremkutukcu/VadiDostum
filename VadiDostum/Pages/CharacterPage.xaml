@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="VadiDostum.Pages.CharacterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:app="clr-namespace:VadiDostum"
+    xmlns:vm="clr-namespace:VadiDostum.ViewModels"
+    xmlns:controls="clr-namespace:VadiDostum.Controls"
+    x:DataType="vm:CharacterViewModel"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <Image Grid.RowSpan="2" Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Grid.RowSpan="2" Color="{StaticResource Shade}" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="14,16" Spacing="11" MaximumWidthRequest="480">
+
+                <!-- Who it is -->
+                <Border Style="{StaticResource Panel}" Padding="16,12">
+                    <VerticalStackLayout Spacing="4">
+                        <Image Source="{Binding PetImage}" HeightRequest="190" SemanticProperties.Description="Karakterin" />
+                        <Label Text="{Binding Name}" Style="{StaticResource Title}" FontSize="30" HorizontalOptions="Center" />
+                        <Label Text="{Binding SpeciesAndStage}" Style="{StaticResource Accent}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Personality}" HorizontalTextAlignment="Center" />
+                        <Border Style="{StaticResource SoftPanel}" HorizontalOptions="Center" Padding="14,5">
+                            <Label Text="{Binding Power}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- How it feels and grows -->
+                <Border Style="{StaticResource Panel}" Padding="16,12">
+                    <VerticalStackLayout Spacing="8">
+                        <controls:StatBar BindingContext="{Binding Happiness}" BarColor="{StaticResource HappinessBar}" />
+                        <controls:StatBar BindingContext="{Binding Energy}" BarColor="{StaticResource EnergyBar}" />
+                        <controls:StatBar BindingContext="{Binding Growth}" BarColor="{StaticResource GrowthBar}" />
+                        <Label Text="{Binding GrowthText}" Style="{StaticResource Accent}" />
+                        <Grid ColumnDefinitions="*,*,*">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Image Source="{Binding EggImage}" HeightRequest="68" />
+                                <Label Text="Yumurta" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1">
+                                <Image Source="{Binding BabyImage}" HeightRequest="68" Opacity="0.2">
+                                    <Image.Triggers>
+                                        <DataTrigger TargetType="Image" Binding="{Binding IsBabyReached}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </DataTrigger>
+                                    </Image.Triggers>
+                                </Image>
+                                <Label Text="Yavru" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2">
+                                <Image Source="{Binding GrownImage}" HeightRequest="68" Opacity="0.2">
+                                    <Image.Triggers>
+                                        <DataTrigger TargetType="Image" Binding="{Binding IsGrownReached}" Value="True">
+                                            <Setter Property="Opacity" Value="1" />
+                                        </DataTrigger>
+                                    </Image.Triggers>
+                                </Image>
+                                <Label Text="Yetişkin" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0" Style="{StaticResource Panel}" Padding="6">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Day}" Style="{StaticResource Title}" HorizontalOptions="Center" />
+                                <Label Text="Gün" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource Panel}" Padding="6">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Streak}" Style="{StaticResource Title}" HorizontalOptions="Center" />
+                                <Label Text="Zincir" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="6">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding NeighbourCount}" Style="{StaticResource Title}" HorizontalOptions="Center" />
+                                <Label Text="Komşu" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                </Grid>
+
+                <Border Style="{StaticResource Panel}">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding ErrorMessage}" Value="">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
+                </Border>
+                <Button Text="Baştan başla" Style="{StaticResource PlainButton}" Command="{Binding RestartCommand}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BottomBar Grid.Row="1" Current="{x:Static app:Routes.Character}" />
+    </Grid>
+</ContentPage>

@@ -1,7 +1,5 @@
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using VadiDostum.Services;
 
 namespace VadiDostum.ViewModels;
@@ -21,9 +19,6 @@ public partial class AlbumViewModel : ObservableObject
     [ObservableProperty]
     private string _title = "";
 
-    [ObservableProperty]
-    private string _errorMessage = "";
-
     public void Refresh()
     {
         if (_session.Valley is not { } valley) return;
@@ -38,26 +33,6 @@ public partial class AlbumViewModel : ObservableObject
                 hasCome ? animal.Fact : animal.HowToMeet,
                 animal.Image,
                 hasCome));
-        }
-    }
-
-    [RelayCommand]
-    private async Task RestartAsync()
-    {
-        bool isSure = await Shell.Current.DisplayAlertAsync(
-            "Baştan başla", "Karakterin ve vadin silinecek. Bu geri alınamaz.", "Sil ve başla", "Vazgeç");
-        if (!isSure) return;
-
-        try
-        {
-            await _session.DeleteAsync();
-            ErrorMessage = "";
-            await Shell.Current.GoToAsync(Routes.Create);
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine(ex);
-            ErrorMessage = "Oyun silinemedi. Lütfen tekrar dene.";
         }
     }
 }

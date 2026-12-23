@@ -4,9 +4,9 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- Main menu at the bottom of the three main pages. -->
+    <!-- Main menu at the bottom of the four main pages. -->
     <Border Style="{StaticResource Panel}" StrokeShape="Rectangle" Padding="10,6">
-        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
 
             <Border x:Name="ValleyTab" Grid.Column="0" Style="{StaticResource Panel}" Padding="4"
                     SemanticProperties.Description="Vadi sayfası">
@@ -38,6 +38,17 @@
                 <VerticalStackLayout>
                     <Image Source="animal_kelebek.png" HeightRequest="32" WidthRequest="32" />
                     <Label Text="Albüm" Style="{StaticResource Small}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="CharacterTab" Grid.Column="3" Style="{StaticResource Panel}" Padding="4"
+                    SemanticProperties.Description="Karakter sayfası">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCharacterTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout>
+                    <Image Source="turtle_baby_ok.png" HeightRequest="32" WidthRequest="32" />
+                    <Label Text="Karakter" Style="{StaticResource Small}" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Border>
 

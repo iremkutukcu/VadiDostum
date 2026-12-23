@@ -10,13 +10,13 @@
     Shell.NavBarIsVisible="False"
     Shell.TabBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto,*,Auto,Auto">
-        <Image Grid.RowSpan="4" Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Grid.RowSpan="4" Color="{StaticResource Shade}" />
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Image Grid.RowSpan="3" Source="valley_clean.png" Aspect="AspectFill" />
+        <BoxView Grid.RowSpan="3" Color="{StaticResource Shade}" />
 
         <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" FontSize="25" Margin="14,16,14,10" />
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Animals}" SelectionMode="None" Margin="14,0">
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Animals}" SelectionMode="None" Margin="14,0,14,10">
             <CollectionView.ItemsLayout>
                 <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="11" VerticalItemSpacing="11" />
             </CollectionView.ItemsLayout>
@@ -42,18 +42,6 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <VerticalStackLayout Grid.Row="2" Padding="14,8,14,10" Spacing="6">
-            <Border Style="{StaticResource Panel}">
-                <Border.Triggers>
-                    <DataTrigger TargetType="Border" Binding="{Binding ErrorMessage}" Value="">
-                        <Setter Property="IsVisible" Value="False" />
-                    </DataTrigger>
-                </Border.Triggers>
-                <Label Text="{Binding ErrorMessage}" Style="{StaticResource Error}" />
-            </Border>
-            <Button Text="Baştan başla" Style="{StaticResource PlainButton}" Command="{Binding RestartCommand}" />
-        </VerticalStackLayout>
-
-        <controls:BottomBar Grid.Row="3" Current="{x:Static app:Routes.Album}" />
+        <controls:BottomBar Grid.Row="2" Current="{x:Static app:Routes.Album}" />
     </Grid>
 </ContentPage>

@@ -27,6 +27,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ValleyViewModel>();
         builder.Services.AddTransient<GamesViewModel>();
         builder.Services.AddTransient<AlbumViewModel>();
+        builder.Services.AddTransient<CharacterViewModel>();
         builder.Services.AddTransient<RiverViewModel>();
         builder.Services.AddTransient<MemoryViewModel>();
         builder.Services.AddTransient<SortViewModel>();
@@ -36,6 +37,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ValleyPage>();
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<AlbumPage>();
+        builder.Services.AddTransient<CharacterPage>();
         builder.Services.AddTransient<RiverPage>();
         builder.Services.AddTransient<MemoryPage>();
         builder.Services.AddTransient<SortPage>();

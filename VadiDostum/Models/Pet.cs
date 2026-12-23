@@ -60,6 +60,15 @@ public class Pet
         _ => 100
     };
 
+    /// <summary>Points still needed to grow. A grown pet needs none.</summary>
+    [Ignore]
+    public int PointsToGrow => Stage switch
+    {
+        PetStage.Egg => BabyExperience - Experience,
+        PetStage.Baby => GrownExperience - Experience,
+        _ => 0
+    };
+
     /// <summary>Picture name, for example "turtle_baby_happy.png".</summary>
     [Ignore]
     public string Image

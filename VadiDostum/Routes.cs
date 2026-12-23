@@ -8,6 +8,7 @@ public static class Routes
     public const string Valley = "//valley";
     public const string Games = "//games";
     public const string Album = "//album";
+    public const string Character = "//character";
 
     // Without "//" the page opens on top of the current one.
     public const string River = "river";

@@ -197,6 +197,19 @@ public class ValleyTests
         Assert.Equal(1, valley.Pet.MemoryLevel);
     }
 
+    [Theory]
+    [InlineData(0, PetStage.Egg, 40)]
+    [InlineData(39, PetStage.Egg, 1)]
+    [InlineData(40, PetStage.Baby, 160)]
+    [InlineData(200, PetStage.Grown, 0)]
+    public void Pet_GrowsWithExperience(int experience, PetStage stage, int pointsToGrow)
+    {
+        var pet = new Pet { Experience = experience };
+
+        Assert.Equal(stage, pet.Stage);
+        Assert.Equal(pointsToGrow, pet.PointsToGrow);
+    }
+
     [Fact]
     public void SevenGoodDays_BringAllAnimalsAndAGrownPet()
     {

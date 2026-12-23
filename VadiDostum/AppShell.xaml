@@ -14,5 +14,6 @@
     <ShellContent Route="valley" ContentTemplate="{DataTemplate pages:ValleyPage}" />
     <ShellContent Route="games" ContentTemplate="{DataTemplate pages:GamesPage}" />
     <ShellContent Route="album" ContentTemplate="{DataTemplate pages:AlbumPage}" />
+    <ShellContent Route="character" ContentTemplate="{DataTemplate pages:CharacterPage}" />
 
 </Shell>
