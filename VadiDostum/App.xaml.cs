@@ -30,7 +30,7 @@ public partial class App : Application
         var window = new Window(new AppShell()) { Title = "Vadi Dostum" };
 
         // On a computer the window looks like a phone, but never taller than the screen.
-        if (DeviceInfo.Idiom == DeviceIdiom.Desktop)
+        if (DeviceInfo.Platform != DevicePlatform.Android)
         {
             var display = DeviceDisplay.MainDisplayInfo;
             double screenHeight = display.Density > 0 ? display.Height / display.Density : 0;
