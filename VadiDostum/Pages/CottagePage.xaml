@@ -64,10 +64,10 @@
 
         <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="8" Padding="10,8,10,6">
             <Border Style="{StaticResource ButtonBase3D}">
-                <Button Text="Çay demle" Command="{Binding ShowTeaCommand}" />
+                <Button Text="Çay" Command="{Binding ShowTeaCommand}" />
             </Border>
             <Border Grid.Column="1" Style="{StaticResource ButtonBase3D}">
-                <Button Text="Mobilya al" Command="{Binding ShowShopCommand}" />
+                <Button Text="Mobilya" Command="{Binding ShowShopCommand}" />
             </Border>
         </Grid>
 
