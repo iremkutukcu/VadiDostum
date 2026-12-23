@@ -90,10 +90,10 @@
 
     <Style x:Key="ActionButton" TargetType="Button">
         <Setter Property="FontFamily" Value="PixelFont" />
-        <Setter Property="FontSize" Value="21" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="HeightRequest" Value="50" />
-        <Setter Property="Padding" Value="28,0,0,0" />
+        <Setter Property="Padding" Value="32,0,0,0" />
         <Setter Property="BorderWidth" Value="0" />
         <Setter Property="TextColor" Value="{StaticResource Ink}" />
         <Setter Property="VisualStateManager.VisualStateGroups">

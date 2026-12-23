@@ -2,7 +2,7 @@ namespace VadiDostum;
 
 public partial class App : Application
 {
-    private const double PhoneWidth = 420;
+    private const double PhoneWidth = 440;
     private const double PhoneHeight = 880;
     private const double TaskbarSpace = 80;
 
