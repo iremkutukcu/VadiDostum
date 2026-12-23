@@ -5,6 +5,9 @@ namespace VadiDostum.Models;
 
 public record PetSpecies(string Code, string Name, string Personality, string Power);
 
+/// <summary>A colour or an accessory the player can choose.</summary>
+public record LookOption(string Code, string Name);
+
 public record TrashType(string Code, string Name, string Bin)
 {
     public string Image => $"trash_{Code}.png";

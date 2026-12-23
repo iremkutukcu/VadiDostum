@@ -9,12 +9,18 @@ public class Pet
     public const int MaxStat = 100;
     public const int BabyExperience = 40;
     public const int GrownExperience = 200;
+    public const string NaturalColor = "natural";
+    public const string NoAccessory = "none";
 
     [PrimaryKey]
     public int Id { get; set; } = 1;
 
     public string Name { get; set; } = "";
     public string Species { get; set; } = "";
+
+    // How it looks. The choices are in Catalog.Colors and Catalog.Accessories.
+    public string Color { get; set; } = NaturalColor;
+    public string Accessory { get; set; } = NoAccessory;
 
     public int Happiness { get; set; } = 55;
     public int Energy { get; set; } = 80;
@@ -69,19 +75,39 @@ public class Pet
         _ => 0
     };
 
-    /// <summary>Picture name, for example "turtle_baby_happy.png".</summary>
+    /// <summary>Picture name, for example "turtle_rose_baby_happy.png".</summary>
     [Ignore]
     public string Image
     {
         get
         {
-            if (Stage == PetStage.Egg) return $"{Species}_egg.png";
+            if (Stage == PetStage.Egg) return $"{Species}_{Color}_egg.png";
 
             string stage = Stage == PetStage.Baby ? "baby" : "grown";
             string mood = Happiness >= 60 ? "happy" : Happiness >= 30 ? "ok" : "sad";
-            return $"{Species}_{stage}_{mood}.png";
+            return $"{Species}_{Color}_{stage}_{mood}.png";
         }
     }
+
+    /// <summary>Picture that is put on top of the pet, for example "crown_turtle_baby.png".</summary>
+    [Ignore]
+    public string? AccessoryImage
+    {
+        get
+        {
+            if (Accessory == NoAccessory) return null;
+            if (Stage == PetStage.Egg) return $"{Accessory}_egg.png";
+
+            string stage = Stage == PetStage.Baby ? "baby" : "grown";
+            return $"{Accessory}_{Species}_{stage}.png";
+        }
+    }
+
+    [Ignore]
+    public PetLook Look => new(Image, AccessoryImage);
 }
 
 public enum PetStage { Egg, Baby, Grown }
+
+/// <summary>The two pictures that make the pet. The PetView control shows them.</summary>
+public record PetLook(string Image, string? AccessoryImage);

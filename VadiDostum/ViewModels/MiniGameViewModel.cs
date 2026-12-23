@@ -17,14 +17,14 @@ public abstract partial class MiniGameViewModel : ObservableObject
         _session = session;
         _game = createGame(session.Valley?.LevelOf(kind) ?? 1);
         Title = _game.Title;
-        PetImage = session.Valley?.Pet.Image ?? "";
+        PetLook = session.Valley?.Pet.Look;
     }
 
     protected MiniGame Game => _game;
 
     public string Title { get; }
 
-    [ObservableProperty] private string _petImage;
+    [ObservableProperty] private PetLook? _petLook;
     [ObservableProperty] private string _progressText = "";
     [ObservableProperty] private string _limitText = "";
     [ObservableProperty] private double _limitLeft = 1;
@@ -62,7 +62,7 @@ public abstract partial class MiniGameViewModel : ObservableObject
         IsOver = true;
         ResultTitle = _game.IsWon ? "Kazandın!" : "Bu sefer olmadı";
         ResultText = valley.FinishGame(_game.Kind, _game.IsWon);
-        PetImage = valley.Pet.Image;
+        PetLook = valley.Pet.Look;
         _session.Message = ResultText;
 
         try

@@ -24,8 +24,8 @@ public partial class ValleyPage : ContentPage
         // The pet grows and shrinks a little, again and again.
         var breathe = new Animation
         {
-            { 0, 0.5, new Animation(value => PetImage.ScaleY = value, 1, 1.04) },
-            { 0.5, 1, new Animation(value => PetImage.ScaleY = value, 1.04, 1) }
+            { 0, 0.5, new Animation(value => PetPicture.ScaleY = value, 1, 1.04) },
+            { 0.5, 1, new Animation(value => PetPicture.ScaleY = value, 1.04, 1) }
         };
         breathe.Commit(this, BreatheAnimation, length: 2400, repeat: () => true);
     }
@@ -42,7 +42,7 @@ public partial class ValleyPage : ContentPage
     {
         if (e.PropertyName != nameof(ValleyViewModel.Message)) return;
 
-        await PetImage.TranslateToAsync(0, -22, 130, Easing.CubicOut);
-        await PetImage.TranslateToAsync(0, 0, 220, Easing.BounceOut);
+        await PetPicture.TranslateToAsync(0, -22, 130, Easing.CubicOut);
+        await PetPicture.TranslateToAsync(0, 0, 220, Easing.BounceOut);
     }
 }

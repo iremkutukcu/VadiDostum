@@ -231,4 +231,46 @@ public class ValleyTests
         Assert.Equal(Catalog.Animals.Count, valley.Neighbours.Count);
         Assert.Equal(PetStage.Grown, valley.Pet.Stage);
     }
+
+    [Fact]
+    public void Look_UsesTheChosenColorAndAccessory()
+    {
+        var pet = Valley.CreateNew("Mısra", Catalog.Turtle).Pet;
+        Assert.Equal(new PetLook("turtle_natural_egg.png", null), pet.Look);
+
+        pet.Color = "rose";
+        pet.Accessory = "crown";
+        Assert.Equal(new PetLook("turtle_rose_egg.png", "crown_egg.png"), pet.Look);
+
+        pet.Experience = Pet.BabyExperience;
+        pet.Happiness = 90;
+        Assert.Equal(new PetLook("turtle_rose_baby_happy.png", "crown_turtle_baby.png"), pet.Look);
+    }
+
+    [Fact]
+    public void EveryLook_HasItsPictures()
+    {
+        // Walk up from bin/ to the folder of the solution.
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (!Directory.Exists(Path.Combine(folder.FullName, "VadiDostum", "Resources"))) folder = folder.Parent!;
+        string images = Path.Combine(folder.FullName, "VadiDostum", "Resources", "Images");
+
+        foreach (var species in Catalog.Species)
+        foreach (var color in Catalog.Colors)
+        foreach (var accessory in Catalog.Accessories)
+        foreach (int experience in new[] { 0, Pet.BabyExperience, Pet.GrownExperience })
+        foreach (int happiness in new[] { 90, 45, 10 })
+        {
+            var pet = new Pet
+            {
+                Species = species.Code, Color = color.Code, Accessory = accessory.Code,
+                Experience = experience, Happiness = happiness
+            };
+            foreach (var picture in new[] { pet.Look.Image, pet.Look.AccessoryImage })
+            {
+                if (picture is null) continue;
+                Assert.True(File.Exists(Path.Combine(images, Path.ChangeExtension(picture, ".svg"))), picture);
+            }
+        }
+    }
 }

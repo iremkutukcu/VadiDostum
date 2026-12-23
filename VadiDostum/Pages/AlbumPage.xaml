@@ -12,7 +12,7 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
         <Image Grid.RowSpan="3" Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Grid.RowSpan="3" Color="{StaticResource Shade}" />
+        <BoxView Grid.RowSpan="3" Color="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" />
 
         <Label Text="{Binding Title}" Style="{StaticResource PageTitle}" FontSize="25" Margin="14,16,14,10" />
 
@@ -21,7 +21,7 @@
                 <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="11" VerticalItemSpacing="11" />
             </CollectionView.ItemsLayout>
             <CollectionView.EmptyView>
-                <Label Text="Henüz hayvan yok." TextColor="{StaticResource White}" HorizontalOptions="Center" />
+                <Label Text="Henüz hayvan yok." HorizontalOptions="Center" />
             </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:AlbumEntry">

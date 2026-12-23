@@ -12,12 +12,12 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
         <Image Grid.RowSpan="3" Source="valley_clean.png" Aspect="AspectFill" />
-        <BoxView Grid.RowSpan="3" Color="{StaticResource Shade}" />
+        <BoxView Grid.RowSpan="3" Color="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" />
 
         <VerticalStackLayout Padding="14,16,14,10" Spacing="8">
             <Grid ColumnDefinitions="*,Auto">
                 <Label Text="Oyunlar" Style="{StaticResource PageTitle}" />
-                <Label Grid.Column="1" Text="{Binding EnergyText}" TextColor="{StaticResource White}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding EnergyText}" VerticalOptions="Center" />
             </Grid>
             <Border Style="{StaticResource Panel}">
                 <Border.Triggers>

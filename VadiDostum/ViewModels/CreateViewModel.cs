@@ -104,8 +104,8 @@ public partial class EggChoice : ObservableObject
 
     public PetSpecies Species { get; }
     public int Column { get; }
-    public string EggImage => $"{Species.Code}_egg.png";
-    public string BabyImage => $"{Species.Code}_baby_happy.png";
+    public string EggImage => $"{Species.Code}_{Pet.NaturalColor}_egg.png";
+    public string BabyImage => $"{Species.Code}_{Pet.NaturalColor}_baby_happy.png";
 
     [ObservableProperty]
     private bool _isSelected;

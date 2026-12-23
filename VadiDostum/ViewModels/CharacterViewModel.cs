@@ -17,10 +17,13 @@ public partial class CharacterViewModel : ObservableObject
     }
 
     [ObservableProperty] private string _name = "";
-    [ObservableProperty] private string? _petImage;
+    [ObservableProperty] private PetLook? _petLook;
     [ObservableProperty] private string _speciesAndStage = "";
     [ObservableProperty] private string _personality = "";
     [ObservableProperty] private string _power = "";
+
+    [ObservableProperty] private List<LookChoice> _colors = [];
+    [ObservableProperty] private List<LookChoice> _accessories = [];
 
     [ObservableProperty] private Stat _happiness = new("Mutluluk", 0);
     [ObservableProperty] private Stat _energy = new("Enerji", 0);
@@ -45,10 +48,15 @@ public partial class CharacterViewModel : ObservableObject
         var species = Catalog.Species.First(s => s.Code == pet.Species);
 
         Name = pet.Name;
-        PetImage = pet.Image;
+        PetLook = pet.Look;
         SpeciesAndStage = $"{species.Name}, {pet.StageName}";
         Personality = species.Personality;
         Power = species.Power;
+
+        Colors = Catalog.Colors.Select((option, i) => new LookChoice(
+            option, i, $"{pet.Species}_{option.Code}_baby_happy.png", option.Code == pet.Color)).ToList();
+        Accessories = Catalog.Accessories.Select((option, i) => new LookChoice(
+            option, i, $"{option.Code}_icon.png", option.Code == pet.Accessory)).ToList();
 
         Happiness = Happiness with { Value = pet.Happiness };
         Energy = Energy with { Value = pet.Energy };
@@ -57,15 +65,46 @@ public partial class CharacterViewModel : ObservableObject
             ? "Büyümesini tamamladı."
             : $"Sonraki aşamaya {pet.PointsToGrow} puan kaldı.";
 
-        EggImage = $"{pet.Species}_egg.png";
-        BabyImage = $"{pet.Species}_baby_happy.png";
-        GrownImage = $"{pet.Species}_grown_happy.png";
+        EggImage = $"{pet.Species}_{pet.Color}_egg.png";
+        BabyImage = $"{pet.Species}_{pet.Color}_baby_happy.png";
+        GrownImage = $"{pet.Species}_{pet.Color}_grown_happy.png";
         IsBabyReached = pet.Stage != PetStage.Egg;
         IsGrownReached = pet.Stage == PetStage.Grown;
 
         Day = pet.Day;
         Streak = pet.Streak;
         NeighbourCount = valley.Neighbours.Count;
+    }
+
+    [RelayCommand]
+    private async Task ChooseColorAsync(LookChoice choice)
+    {
+        if (_session.Valley is not { } valley) return;
+        valley.Pet.Color = choice.Option.Code;
+        await ShowAndSaveAsync();
+    }
+
+    [RelayCommand]
+    private async Task ChooseAccessoryAsync(LookChoice choice)
+    {
+        if (_session.Valley is not { } valley) return;
+        valley.Pet.Accessory = choice.Option.Code;
+        await ShowAndSaveAsync();
+    }
+
+    private async Task ShowAndSaveAsync()
+    {
+        Refresh();
+        try
+        {
+            await _session.SaveAsync();
+            ErrorMessage = "";
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex);
+            ErrorMessage = "Görünüm kaydedilemedi. Lütfen tekrar dene.";
+        }
     }
 
     [RelayCommand]
@@ -88,3 +127,6 @@ public partial class CharacterViewModel : ObservableObject
         }
     }
 }
+
+/// <summary>One colour or accessory card on the character page.</summary>
+public record LookChoice(LookOption Option, int Column, string Image, bool IsSelected);

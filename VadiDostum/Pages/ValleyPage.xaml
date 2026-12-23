@@ -34,14 +34,16 @@
 
         <!-- The pet has its own layer, so the page can animate it -->
         <AbsoluteLayout Grid.RowSpan="4" InputTransparent="True" CascadeInputTransparent="False">
-            <Image x:Name="PetImage" Source="{Binding PetImage}"
+            <controls:PetView x:Name="PetPicture"
                    AbsoluteLayout.LayoutBounds="0.95,0.78,184,184"
                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                   BindingContext="{Binding PetLook}"
                    SemanticProperties.Description="Karakterin, sevmek için dokun">
-                <Image.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding HugCommand}" />
-                </Image.GestureRecognizers>
-            </Image>
+                <controls:PetView.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding HugCommand, Source={RelativeSource AncestorType={x:Type vm:ValleyViewModel}}, x:DataType=vm:ValleyViewModel}" />
+                </controls:PetView.GestureRecognizers>
+            </controls:PetView>
         </AbsoluteLayout>
 
         <!-- Values, goals and what the pet says -->
@@ -175,7 +177,7 @@
         <controls:BottomBar Grid.Row="3" Current="{x:Static app:Routes.Valley}" />
 
         <!-- Morning event -->
-        <Grid Grid.RowSpan="4" IsVisible="{Binding IsEventOpen}" BackgroundColor="{StaticResource Shade}" Padding="20">
+        <Grid Grid.RowSpan="4" IsVisible="{Binding IsEventOpen}" BackgroundColor="{AppThemeBinding Light={StaticResource ShadeLight}, Dark={StaticResource ShadeDark}}" Padding="20">
             <Border Style="{StaticResource Panel}" Padding="20" VerticalOptions="Center" MaximumWidthRequest="380">
                 <VerticalStackLayout Spacing="12">
                     <Label Text="{Binding EventTitle}" Style="{StaticResource Title}" FontSize="26" />

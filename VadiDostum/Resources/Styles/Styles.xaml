@@ -17,11 +17,11 @@
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
     </Style>
 
-    <!-- Page titles stand on a dark shade in both themes -->
+    <!-- Page titles stand on the veil of the page -->
     <Style x:Key="PageTitle" TargetType="Label">
         <Setter Property="FontFamily" Value="TitleFont" />
         <Setter Property="FontSize" Value="28" />
-        <Setter Property="TextColor" Value="{StaticResource White}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
@@ -47,8 +47,9 @@
     <!-- Boxes -->
     <Style x:Key="Panel" TargetType="Border">
         <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PanelLight}, Dark={StaticResource PanelDark}}" />
-        <Setter Property="StrokeThickness" Value="0" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource EdgeLight}, Dark={StaticResource EdgeDark}}" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 24" />
         <Setter Property="Padding" Value="14,10" />
     </Style>
 
@@ -76,11 +77,11 @@
     <Style x:Key="MainButton" TargetType="Button">
         <Setter Property="FontFamily" Value="TitleFont" />
         <Setter Property="FontSize" Value="16" />
-        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="CornerRadius" Value="22" />
         <Setter Property="MinimumHeightRequest" Value="48" />
         <Setter Property="Padding" Value="10,6" />
         <Setter Property="BorderWidth" Value="0" />
-        <Setter Property="TextColor" Value="{StaticResource White}" />
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
         <Setter Property="BackgroundColor" Value="{StaticResource Leaf}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -127,11 +128,11 @@
     </Style>
 
     <Style TargetType="ActivityIndicator">
-        <Setter Property="Color" Value="{StaticResource Sun}" />
+        <Setter Property="Color" Value="{StaticResource Blossom}" />
     </Style>
 
     <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource GameTint}, Dark={StaticResource TrackDark}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SoftLight}, Dark={StaticResource TrackDark}}" />
     </Style>
 
 </ResourceDictionary>

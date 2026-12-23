@@ -36,7 +36,7 @@
                                     SemanticProperties.Description="{Binding Species.Name}">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                        <Setter Property="Stroke" Value="{StaticResource Sun}" />
+                                        <Setter Property="Stroke" Value="{StaticResource Blossom}" />
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Border.GestureRecognizers>

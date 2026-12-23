@@ -21,6 +21,22 @@ public static class Catalog
         new(Bee, "Vızvız", "Yerinde duramaz. Çiçek görünce sözünü yarıda bırakır.", "Oyunlardan 2 tohum fazla")
     ];
 
+    public static readonly List<LookOption> Colors =
+    [
+        new(Pet.NaturalColor, "Doğal"),
+        new("rose", "Gül"),
+        new("lavender", "Lavanta"),
+        new("mint", "Nane")
+    ];
+
+    public static readonly List<LookOption> Accessories =
+    [
+        new(Pet.NoAccessory, "Yok"),
+        new("crown", "Çiçek tacı"),
+        new("mushroom", "Mantar"),
+        new("bow", "Kurdele")
+    ];
+
     public static readonly List<PlantType> Plants =
     [
         new("papatya", "Papatya", Price: 4, HealthBonus: 5, Size: 60),

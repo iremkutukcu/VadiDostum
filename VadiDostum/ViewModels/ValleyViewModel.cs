@@ -24,7 +24,7 @@ public partial class ValleyViewModel : ObservableObject
 
     [ObservableProperty] private string _petName = "";
     [ObservableProperty] private string _stageAndDay = "";
-    [ObservableProperty] private string? _petImage;
+    [ObservableProperty] private PetLook? _petLook;
     [ObservableProperty] private string _background = "valley_dirty.png";
     [ObservableProperty] private string _message = "";
     [ObservableProperty] private string _errorMessage = "";
@@ -54,7 +54,7 @@ public partial class ValleyViewModel : ObservableObject
 
         PetName = pet.Name;
         StageAndDay = $"{pet.StageName}, {pet.Day}. gün";
-        PetImage = pet.Image;
+        PetLook = pet.Look;
         Background = pet.ValleyHealth < 40 ? "valley_dirty.png"
             : pet.ValleyHealth < 72 ? "valley_recovering.png"
             : "valley_clean.png";

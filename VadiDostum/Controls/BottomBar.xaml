@@ -14,7 +14,7 @@
                     <TapGestureRecognizer Tapped="OnValleyTapped" />
                 </Border.GestureRecognizers>
                 <VerticalStackLayout>
-                    <Image Source="turtle_egg.png" HeightRequest="32" WidthRequest="32" />
+                    <Image Source="tab_valley.png" HeightRequest="32" WidthRequest="32" />
                     <Label Text="Vadi" Style="{StaticResource Small}" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Border>
@@ -47,7 +47,7 @@
                     <TapGestureRecognizer Tapped="OnCharacterTapped" />
                 </Border.GestureRecognizers>
                 <VerticalStackLayout>
-                    <Image Source="turtle_baby_ok.png" HeightRequest="32" WidthRequest="32" />
+                    <Image Source="turtle_natural_baby_ok.png" HeightRequest="32" WidthRequest="32" />
                     <Label Text="Karakter" Style="{StaticResource Small}" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Border>

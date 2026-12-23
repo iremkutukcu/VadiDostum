@@ -21,7 +21,7 @@
             </Border>
         </Grid>
         <Border Style="{StaticResource BarTrack}">
-            <BoxView Color="{StaticResource Sun}" AnchorX="0" ScaleX="{Binding LimitLeft}" />
+            <BoxView Color="{StaticResource EnergyBar}" AnchorX="0" ScaleX="{Binding LimitLeft}" />
         </Border>
     </VerticalStackLayout>
 </ContentView>
