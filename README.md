@@ -6,7 +6,7 @@ A virtual pet game about nature. You choose an egg, clean a polluted valley, and
 
 Final project for CET 301 (Visual Programming Platforms in Education), Boğaziçi University, Fall 2026. Written in C# with .NET MAUI. The game itself is in Turkish.
 
-![The first page, the valley, the cottage, a mini game, the character and planting](docs/screenshots/overview.png)
+![The first page, the valley, a decision, the cottage, a mini game and the character](docs/screenshots/overview.png)
 
 ## What you can learn from it
 
