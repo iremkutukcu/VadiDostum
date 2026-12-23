@@ -12,7 +12,7 @@ Final project for CET 301 (Visual Programming Platforms in Education), Boğaziç
 
 - Which bin each kind of waste belongs in (paper, plastic, glass, organic)
 - What animals need: hedgehogs live under bushes, fish need clean water
-- That choices have a price: every morning an event asks for a decision that costs seeds, energy or valley health
+- That choices have a price: events ask for decisions that cost seeds, energy or valley health, and some results only come days later
 
 ## How to play
 
@@ -22,6 +22,7 @@ Final project for CET 301 (Visual Programming Platforms in Education), Boğaziç
 4. Six animals move in as neighbours when the valley is ready for them. The album tells you what they need.
 5. Every plant gives one tea ingredient each morning. Tap the house to enter the cottage, brew tea by recipe and buy furniture with your seeds.
 6. A neighbour with a "!" has a request: a tea, water for a plant, or a won game. Help, then tap the neighbour again to get seeds and a friendship heart.
+7. Every morning, and after your first won game of the day, something happens in the valley and you decide what to do. You see the price and the risk, not the result. Some decisions come back days later. Your decisions make the pet kind, brave or clever, and a brave pet has a lower risk. Its diary keeps the whole story.
 
 The player never ticks a goal as done. The game checks every goal itself.
 
@@ -30,14 +31,15 @@ The player never ticks a goal as done. The game checks every goal itself.
 | Page | What it does |
 |---|---|
 | `CreatePage` | Opens the saved game, or lets you choose an egg |
-| `ValleyPage` | The pet, the valley, daily goals, planting, morning event |
+| `ValleyPage` | The pet, the valley, daily goals, planting, events and decisions |
 | `CottagePage` | Brew tea from the plants of the valley, buy furniture for the room |
 | `GamesPage` | The list of mini games |
 | `RiverPage` | Tap the trash in the river, not the animals |
 | `MemoryPage` | Find the pairs with a limited number of moves |
 | `SortPage` | Send waste to the right bin before the time is up |
 | `AlbumPage` | The neighbours, their friendship hearts, and how to meet the others |
-| `CharacterPage` | Details and growth of the pet, its colour and accessory, starting again |
+| `CharacterPage` | Details, nature and growth of the pet, its colour and accessory, starting again |
+| `DiaryPage` | The life of the pet: decisions, growing up, new neighbours |
 
 ## How to run
 
@@ -71,8 +73,8 @@ dotnet test VadiDostum.Tests
 
 | Folder | What is in it |
 |---|---|
-| `Models` | The rules of the game (`Valley`, in three files) and the three mini games. No MAUI code, so it can be tested. |
-| `Services` | Fixed content (`Catalog`), the open game (`GameSession`), SQLite (`SqliteValleyStore`) |
+| `Models` | The rules of the game (`Valley`, in four files) and the three mini games. No MAUI code, so it can be tested. |
+| `Services` | Fixed content (`Catalog`, `EventCatalog`), the open game (`GameSession`), SQLite (`SqliteValleyStore`) |
 | `ViewModels` | One for each page. They turn the model into text, pictures and commands. |
 | `Pages`, `Controls` | XAML. Code-behind only has things that belong to the screen: animation, menu taps and the timer. |
 | `Resources` | Colours, styles, fonts and pictures |
