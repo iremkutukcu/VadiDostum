@@ -16,8 +16,8 @@ public static class Catalog
 
     public static readonly List<PetSpecies> Species =
     [
-        new(Sprout, "Tomur", "Meraklı ve iyimser. Sabah güneşini görmeden güne başlamaz.", "Bitkiler 1 tohum ucuz"),
-        new(Turtle, "Kabuk", "Sakin ve sabırlı. Temiz bir nehir kadar hiçbir şeyi sevmez.", "Mutluluğu yavaş azalır"),
+        new(Sprout, "Kiki", "Meraklı ve iyimser. Sabah güneşini görmeden güne başlamaz.", "Bitkiler 1 tohum ucuz"),
+        new(Turtle, "Toru", "Sakin ve sabırlı. Temiz bir nehir kadar hiçbir şeyi sevmez.", "Mutluluğu yavaş azalır"),
         new(Bee, "Vızvız", "Yerinde duramaz. Çiçek görünce sözünü yarıda bırakır.", "Oyunlardan 2 tohum fazla")
     ];
 
